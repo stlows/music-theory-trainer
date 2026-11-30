@@ -348,8 +348,8 @@ const res = {
     en: (key) => `What is this chord progression in ${key} ?`
   },
   progressionByEarDescription: {
-    fr: "👂 Progression d'accords à l'oreille [BETA]",
-    en: "👂 Chord progression by ear [BETA]"
+    fr: "👂 Progression d'accords à l'oreille",
+    en: "👂 Chord progression by ear"
   },
   ttsQuestion: {
     fr: "Lire la question à voix haute (Text-to-Speech)",
@@ -360,8 +360,8 @@ const res = {
     en: "Disable messages encouraging the development of the app"
   },
   chordQualityByEarDescription: {
-    fr: "👂 Qualité d'accord à l'oreille [BETA]",
-    en: "👂 Chord quality by ear [BETA]"
+    fr: "👂 Qualité d'accord à l'oreille",
+    en: "👂 Chord quality by ear"
   },
   qualityOfThisChord: {
     fr: "Quelle est la qualité de cet accord ?",

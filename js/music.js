@@ -1,6 +1,6 @@
-const FRET_COUNT = 12;
+const FRET_COUNT = 12
 
-const wordLetter = { C: "Do", D: "Ré", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+const wordLetter = { C: "Do", D: "Ré", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" }
 
 const notes = [
   {
@@ -478,47 +478,47 @@ const notes = [
     m13: "G♭",
     M13: "G",
   },
-];
+]
 
 const accords = [
-  { name: "majeur", notes: ["root", "M3", "P5"], symbol: "" },
-  { name: "mineur", notes: ["root", "m3", "P5"], symbol: "m" },
+  { name: "majeur", notes: ["root", "M3", "P5"], symbol: "", tts: "majeur" },
+  { name: "mineur", notes: ["root", "m3", "P5"], symbol: "m", tts: "mineur" },
 
-  { name: "dim", notes: ["root", "m3", "d5"], symbol: "°" },
-  { name: "aug", notes: ["root", "M3", "A5"], symbol: "+" },
+  { name: "dim", notes: ["root", "m3", "d5"], symbol: "°", tts: "diminué" },
+  { name: "aug", notes: ["root", "M3", "A5"], symbol: "+", tts: "augmenté" },
 
-  { name: "sus2", notes: ["root", "M2", "P5"], symbol: "sus2" },
-  { name: "sus4", notes: ["root", "P4", "P5"], symbol: "sus4" },
+  { name: "sus2", notes: ["root", "M2", "P5"], symbol: "sus2", tts: "suspendu 2" },
+  { name: "sus4", notes: ["root", "P4", "P5"], symbol: "sus4", tts: "suspendu 4" },
 
-  { name: "6", notes: ["root", "M3", "P5", "M6"], symbol: "6" },
-  { name: "chord_m6", notes: ["root", "m3", "P5", "M6"], symbol: "m6" },
+  { name: "6", notes: ["root", "M3", "P5", "M6"], symbol: "6", tts: "sixième" },
+  { name: "chord_m6", notes: ["root", "m3", "P5", "M6"], symbol: "m6", tts: "sixième mineur" },
 
-  { name: "maj7", notes: ["root", "M3", "P5", "M7"], symbol: "maj7" },
-  { name: "chord_m7", notes: ["root", "m3", "P5", "m7"], symbol: "m7" },
-  { name: "7", notes: ["root", "M3", "P5", "m7"], symbol: "7" },
-  { name: "m(maj7)", notes: ["root", "m3", "P5", "M7"], symbol: "m(maj7)" },
+  { name: "maj7", notes: ["root", "M3", "P5", "M7"], symbol: "maj7", tts: "majeur 7" },
+  { name: "chord_m7", notes: ["root", "m3", "P5", "m7"], symbol: "m7", tts: "mineur 7" },
+  { name: "7", notes: ["root", "M3", "P5", "m7"], symbol: "7", tts: "dominant 7" },
+  { name: "m(maj7)", notes: ["root", "m3", "P5", "M7"], symbol: "m(maj7)", tts: "mineur majeur 7" },
 
-  { name: "dim7", notes: ["root", "m3", "d5", "d7"], symbol: "°7" },
-  { name: "m7b5", notes: ["root", "m3", "d5", "m7"], symbol: "⌀7" },
-  { name: "add9", notes: ["root", "M3", "P5", "M9"], symbol: "add9" },
-  { name: "9", notes: ["root", "M3", "P5", "m7", "M9"], symbol: "9" },
-  { name: "chord_m9", notes: ["root", "m3", "P5", "m7", "M9"], symbol: "m9" },
-  { name: "maj9", notes: ["root", "M3", "P5", "M7", "M9"], symbol: "maj9" },
-  { name: "6/9", notes: ["root", "M3", "P5", "M6", "M9"], symbol: "6/9" },
+  { name: "dim7", notes: ["root", "m3", "d5", "d7"], symbol: "°7", tts: "diminué 7" },
+  { name: "m7b5", notes: ["root", "m3", "d5", "m7"], symbol: "⌀7", tts: "mineur 7 flat 5 demi-diminué" },
+  { name: "add9", notes: ["root", "M3", "P5", "M9"], symbol: "add9", tts: "add 9" },
+  { name: "9", notes: ["root", "M3", "P5", "m7", "M9"], symbol: "9", tts: "9" },
+  { name: "chord_m9", notes: ["root", "m3", "P5", "m7", "M9"], symbol: "mineur9", tts: "mineur 9" },
+  { name: "maj9", notes: ["root", "M3", "P5", "M7", "M9"], symbol: "maj9", tts: "majeur 9" },
+  { name: "6/9", notes: ["root", "M3", "P5", "M6", "M9"], symbol: "6/9", tts: "6 9" },
 
-  { name: "7sus4", notes: ["root", "P4", "P5", "m7"], symbol: "7sus4" },
-  { name: "7♯5", notes: ["root", "M3", "A5", "m7"], symbol: "7♯5" },
-  { name: "7♭5", notes: ["root", "M3", "d5", "m7"], symbol: "7♭5" },
-  { name: "7♯9", notes: ["root", "M3", "P5", "m7", "s9"], symbol: "7♯9" },
-  { name: "7♭9", notes: ["root", "M3", "P5", "m7", "m9"], symbol: "7♭9" },
+  { name: "7sus4", notes: ["root", "P4", "P5", "m7"], symbol: "7sus4", tts: "7 suspendu 4" },
+  { name: "7♯5", notes: ["root", "M3", "A5", "m7"], symbol: "7♯5", tts: "7 sharp 5" },
+  { name: "7♭5", notes: ["root", "M3", "d5", "m7"], symbol: "7♭5", tts: "7 flat 5" },
+  { name: "7♯9", notes: ["root", "M3", "P5", "m7", "s9"], symbol: "7♯9", tts: "7 sharp 9" },
+  { name: "7♭9", notes: ["root", "M3", "P5", "m7", "m9"], symbol: "7♭9", tts: "7 flat 9" },
 
-  { name: "11", notes: ["root", "M3", "P5", "m7", "M9", "P11"], symbol: "11" },
-  { name: "m11", notes: ["root", "m3", "P5", "m7", "M9", "P11"], symbol: "m11" },
-  { name: "7♯11", notes: ["root", "M3", "P5", "m7", "M9", "A11"], symbol: "7♯11" },
+  { name: "11", notes: ["root", "M3", "P5", "m7", "M9", "P11"], symbol: "11", tts: "11" },
+  { name: "m11", notes: ["root", "m3", "P5", "m7", "M9", "P11"], symbol: "m11", tts: "mineur 11" },
+  { name: "7♯11", notes: ["root", "M3", "P5", "m7", "M9", "A11"], symbol: "7♯11", tts: "7 sharp 11" },
 
-  { name: "13", notes: ["root", "M3", "P5", "m7", "M9", "P11", "M13"], symbol: "13" },
-  { name: "chord_m13", notes: ["root", "m3", "P5", "m7", "M9", "P11", "M13"], symbol: "m13" },
-];
+  { name: "13", notes: ["root", "M3", "P5", "m7", "M9", "P11", "M13"], symbol: "13", tts: "13" },
+  { name: "chord_m13", notes: ["root", "m3", "P5", "m7", "M9", "P11", "M13"], symbol: "m13", tts: "mineur 13" },
+]
 
 // Major (Ionian) – the most common “happy” sounding scale.
 // Formula: W W H W W W H
@@ -567,15 +567,15 @@ const gammes = [
 
   // Chromatic
   { name: "chromatic", notes: ["root", "m2", "M2", "m3", "M3", "P4", "d5", "P5", "m6", "M6", "m7", "M7"] },
-];
+]
 
 const gammesFingers = {
   ionian: [{ root: "C", fingers: [1, 2, 3, 1, 2, 3, 4] }],
-};
+}
 
-const gammeChromatic = gammes.find((x) => x.name === "chromatic").notes;
-const naturals = ["C", "D", "E", "F", "G", "A", "B"];
-const intervals = gammeChromatic.concat(["P8"]);
+const gammeChromatic = gammes.find((x) => x.name === "chromatic").notes
+const naturals = ["C", "D", "E", "F", "G", "A", "B"]
+const intervals = gammeChromatic.concat(["P8"])
 const accordsManches = {
   majeur: {
     C: [
@@ -683,41 +683,41 @@ const accordsManches = {
   add4: {},
   sus2: {},
   sus4: {},
-};
+}
 
-const cordes = ["E", "B", "G", "D", "A", "E"].map((x) => notes.find((n) => n.root === x));
-const chromatic = ["A", "A♯", "B", "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯"];
+const cordes = ["E", "B", "G", "D", "A", "E"].map((x) => notes.find((n) => n.root === x))
+const chromatic = ["A", "A♯", "B", "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯"]
 
-const enharmonicKeys = ["C", "D", "E", "F", "G", "A", "B", "D♭", "E♭", "F♯", "A♭", "B♭"];
+const enharmonicKeys = ["C", "D", "E", "F", "G", "A", "B", "D♭", "E♭", "F♯", "A♭", "B♭"]
 
-const degreeToNote = ["root", "M2", "M3", "P4", "P5", "M6", "M7"];
+const degreeToNote = ["root", "M2", "M3", "P4", "P5", "M6", "M7"]
 
 function getChordDegree(key, degree) {
   if (degree < 1 || degree > 7) {
-    console.error(`Degree ${degree} is not valid`);
+    console.error(`Degree ${degree} is not valid`)
   }
-  let degreeInterval = gammes.find((g) => g.name === "ionian").notes[degree - 1];
+  let degreeInterval = gammes.find((g) => g.name === "ionian").notes[degree - 1]
 
-  let root = notes.find((n) => n.root === key)[degreeInterval];
+  let root = notes.find((n) => n.root === key)[degreeInterval]
 
   // 2e, 3e et 6e degré mineurs
   if (degree === 2 || degree === 3 || degree === 6) {
-    root += "m";
+    root += "m"
   }
 
   // 7e degré diminué
   if (degree === 7) {
-    root += "dim";
+    root += "dim"
   }
 
-  return root;
+  return root
 }
 
 function getChordDegrees(key) {
-  return [1, 2, 3, 4, 5, 6, 7].map((x) => getChordDegree(key, x));
+  return [1, 2, 3, 4, 5, 6, 7].map((x) => getChordDegree(key, x))
 }
 function getRoman(degree) {
-  return ["I", "ii", "iii", "IV", "V", "vi", "vii°"][degree - 1];
+  return ["I", "ii", "iii", "IV", "V", "vi", "vii°"][degree - 1]
 }
 
 const romanChordNotes = {
@@ -757,122 +757,122 @@ const intervalToMidi = {
   A11: 18,
   m13: 20,
   M13: 21,
-};
+}
 
 function note(corde, fret) {
-  const root = cordes[corde].root;
-  const noteIndex = chromatic.indexOf(root);
-  return chromatic[(noteIndex + fret) % 12];
+  const root = cordes[corde].root
+  const noteIndex = chromatic.indexOf(root)
+  return chromatic[(noteIndex + fret) % 12]
 }
 
 function notesEqual(note1, note2) {
-  return noteId(note1) === noteId(note2);
+  return noteId(note1) === noteId(note2)
 }
 
 function getGamme(noteIndex, gammeIndex) {
-  const gamme = { type: gammes[gammeIndex], notes: [], tonique: notes[noteIndex].root };
+  const gamme = { type: gammes[gammeIndex], notes: [], tonique: notes[noteIndex].root }
   for (let i = 0; i < gamme.type.notes.length; i++) {
-    gamme.notes.push(notes[noteIndex][gamme.type.notes[i]]);
+    gamme.notes.push(notes[noteIndex][gamme.type.notes[i]])
   }
-  return gamme;
+  return gamme
 }
 
 function getAccord(noteIndex, accordIndex) {
-  const accord = { type: accords[accordIndex], notes: [], tonique: notes[noteIndex].root };
+  const accord = { type: accords[accordIndex], notes: [], tonique: notes[noteIndex].root }
   for (let i = 0; i < accord.type.notes.length; i++) {
-    accord.notes.push(notes[noteIndex][accord.type.notes[i]]);
+    accord.notes.push(notes[noteIndex][accord.type.notes[i]])
   }
-  return accord;
+  return accord
 }
 
 function printNote(note) {
-  note = note.replace("b", "♭");
+  note = note.replace("b", "♭")
   if (settings.notation === "word") {
-    const regex = /^([A-G])([♯♭]*?)([1-9]*)$/;
-    const match = note.match(regex);
+    const regex = /^([A-G])([♯♭]*?)([1-9]*)$/
+    const match = note.match(regex)
 
     if (!match) {
-      return "Unknown note";
+      return "Unknown note"
     }
 
-    const baseNote = match[1];
-    const alterations = match[2] || "";
-    const octave = match[3] || "";
+    const baseNote = match[1]
+    const alterations = match[2] || ""
+    const octave = match[3] || ""
 
-    const solfegeBase = wordLetter[baseNote];
-    return solfegeBase + alterations + octave;
+    const solfegeBase = wordLetter[baseNote]
+    return solfegeBase + alterations + octave
   }
 
-  return note;
+  return note
 }
 
 function join(arr, sep = " - ") {
-  return arr.join(sep);
+  return arr.join(sep)
 }
 
 function getDescriptionAccord(accordIndex) {
-  return join(accords[accordIndex].notes.map((i) => t(i)));
+  return join(accords[accordIndex].notes.map((i) => t(i)))
 }
 
 function getDescriptionGamme(gammeIndex) {
-  return join(gammes[gammeIndex].notes.map((i) => t(i)));
+  return join(gammes[gammeIndex].notes.map((i) => t(i)))
 }
 
 function getDistance(root, note) {
-  note = replaceFlatForSharp(note);
-  root = replaceFlatForSharp(root);
-  const rootIndex = chromatic.indexOf(root);
-  const noteIndex = chromatic.indexOf(note);
-  const result = noteIndex - rootIndex;
+  note = replaceFlatForSharp(note)
+  root = replaceFlatForSharp(root)
+  const rootIndex = chromatic.indexOf(root)
+  const noteIndex = chromatic.indexOf(note)
+  const result = noteIndex - rootIndex
 
-  return result < 0 ? result + 12 : result;
+  return result < 0 ? result + 12 : result
 }
 
 function noteId(note) {
-  let base = "A.BC.D.EF.G.".indexOf(note[0]);
+  let base = "A.BC.D.EF.G.".indexOf(note[0])
   note.split("").forEach((n) => {
     if (n === "♭") {
-      base--;
+      base--
     }
     if (n === "♯") {
-      base++;
+      base++
     }
-  });
-  return (base + 12) % 12;
+  })
+  return (base + 12) % 12
 }
 
 function replaceFlatForSharp(note) {
   switch (note) {
     case "A♭":
-      return "G♯";
+      return "G♯"
     case "A♭♭":
-      return "G";
+      return "G"
     case "B♭":
-      return "A♯";
+      return "A♯"
     case "B♭♭":
-      return "A";
+      return "A"
     case "C♭":
-      return "B";
+      return "B"
     case "C♭♭":
-      return "A♯";
+      return "A♯"
     case "D♭":
-      return "C♯";
+      return "C♯"
     case "D♭♭":
-      return "C";
+      return "C"
     case "E♭":
-      return "D♯";
+      return "D♯"
     case "E♭♭":
-      return "D";
+      return "D"
     case "F♭":
-      return "E";
+      return "E"
     case "F♭♭":
-      return "D♯";
+      return "D♯"
     case "G♭":
-      return "F♯";
+      return "F♯"
     case "G♭♭":
-      return "F";
+      return "F"
     default:
-      return note;
+      return note
   }
 }
 
@@ -890,10 +890,10 @@ const intervalManche = {
   m7: { deltaCorde: 2, deltaFret: 0 },
   M7: { deltaCorde: 2, deltaFret: 1 },
   P8: { deltaCorde: 2, deltaFret: 2 },
-};
+}
 function getIntervalleSurManche(intervalle, string, fret) {
-  const guitar = emptyGuitarSvg(fret, [{ isRoot: true }]);
-  return { svg: guitar, details };
+  const guitar = emptyGuitarSvg(fret, [{ isRoot: true }])
+  return { svg: guitar, details }
 }
 
 const keySignatureMap = {
@@ -912,35 +912,35 @@ const keySignatureMap = {
   "D♭": ["B♭", "E♭", "A♭", "D♭", "G♭"],
   "G♭": ["B♭", "E♭", "A♭", "D♭", "G♭", "C♭"],
   "C♭": ["B♭", "E♭", "A♭", "D♭", "G♭", "C♭", "F♭"],
-};
+}
 
-const scaleNotes = ["A", "B", "C", "D", "E", "F", "G"];
+const scaleNotes = ["A", "B", "C", "D", "E", "F", "G"]
 function degreeToNoteWithOctave(degree, baseOctave = 4) {
-  const octave = Math.floor(degree / 7) + baseOctave;
-  const note = scaleNotes[(degree + 7) % 7];
-  if (octave < baseOctave) return note + ",".repeat(baseOctave - octave);
-  if (octave > baseOctave) return note + "'".repeat(octave - baseOctave);
-  return note;
+  const octave = Math.floor(degree / 7) + baseOctave
+  const note = scaleNotes[(degree + 7) % 7]
+  if (octave < baseOctave) return note + ",".repeat(baseOctave - octave)
+  if (octave > baseOctave) return note + "'".repeat(octave - baseOctave)
+  return note
 }
 
 // Ne prend pas en compte les shraps/flats, prend pour acquis que la notes est un degré de la gamme majeure
 function midiToAbc(midi, key, baseOctave = 4) {
-  const pitchClass = ((midi % 12) + 12) % 12;
-  const octave = Math.floor(midi / 12) - 1;
+  const pitchClass = ((midi % 12) + 12) % 12
+  const octave = Math.floor(midi / 12) - 1
 
-  let abcNote = "";
+  let abcNote = ""
   if (key === "F" || key.includes("♭")) {
-    abcNote = midiNaturalsFlats[pitchClass];
+    abcNote = midiNaturalsFlats[pitchClass]
   } else {
-    abcNote = midiNaturals[pitchClass];
+    abcNote = midiNaturals[pitchClass]
   }
 
   // Octaves ABC
   if (octave > baseOctave) {
-    abcNote = abcNote + "'".repeat(octave - baseOctave);
+    abcNote = abcNote + "'".repeat(octave - baseOctave)
   } else if (octave < baseOctave) {
-    abcNote += ",".repeat(baseOctave - octave);
+    abcNote += ",".repeat(baseOctave - octave)
   }
 
-  return abcNote;
+  return abcNote
 }

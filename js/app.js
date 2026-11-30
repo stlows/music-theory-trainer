@@ -617,10 +617,12 @@ function playPianoNote(note) {
 }
 
 // playChord([48,55,60,64,67])
-function playChord(notesMidi) {
-  for (let i = 0; i < notesMidi.length; i++) {
-    playPianoNote(notesMidi[i])
-  }
+function playChord(notesMidi, delayInMsBeforePlaying = 400) {
+  sleep(delayInMsBeforePlaying).then(() => {
+    for (let i = 0; i < notesMidi.length; i++) {
+      playPianoNote(notesMidi[i])
+    }
+  })
 }
 
 
@@ -641,17 +643,15 @@ function chordQualityByEar(seededRandom) {
   }
   let startMidi = 60 + keyOffset[key]
 
-  console.log(key + accord.type.symbol)
-
   let midis = accord.type.notes.map(x => intervalToMidi[x] + startMidi)
   playChord(midis)
-  console.log(accord.type.notes.map(x => intervalToMidi[x] + startMidi))
 
   let questionText = t("qualityOfThisChord")
-  let answerText = t(accord.type.name) + " (" + key + accord.type.symbol + ")"
+  let answerText = t(accord.type.name) + " (" + key + ")"
   return createQuestion({
     questionText,
-    answerText
+    answerText,
+    answerTts: noteToSpeech(key) + " " + t(accord.type.tts),
   })
 
 }
@@ -660,22 +660,16 @@ function progressionByEar(seededRandom) {
 
   let key = seededRandom.chooseOne(settings.roots)
   let numberOfChords = 4
-  const availableChords = ["I", "ii", "iii", "IV", "V", "vi"] // TODO: ajouter les accords non-diatoniques et dans romanChordNotes (dans music.js) e.g. "II", "III", "bVII", "V7"
-  const chords = Array.from({ length: numberOfChords - 1 }, () => {
-    return seededRandom.chooseOne(availableChords)
-  })
-  chords.unshift("I")
-  let startDegree = 0
+  const chords = seededRandom.chooseManyWithRepetition([1, 2, 3, 5, 6], numberOfChords - 1)
+  chords.unshift(1) // always start with the tonic
   if (keyOffset[key] == undefined) {
     throw new Error(`Cette clé ${key} n'est pas prise en compte pour la dictée.`)
   }
   let startMidi = 60 + keyOffset[key]
 
-  console.log(key, chords, startMidi)
+  let chordMidis = chords.map(chord => romanChordNotes[getRoman(chord)].map(interval => interval + startMidi))
 
-  let chordMidis = chords.map(chord => romanChordNotes[chord].map(interval => interval + startMidi))
-
-  playProgression(chordMidis, 80)
+  playProgression(chordMidis, 110)
 
   let answerNode = div()
 
@@ -685,7 +679,7 @@ function progressionByEar(seededRandom) {
     let chordBox = div("chordBox")
     chordBox.innerText = "?"
     chordBox.addEventListener("click", () => {
-      chordBox.innerText = chords[i]
+      chordBox.innerText = getRoman(chords[i]) + " (" + t(getChordDegree(key, chords[i])) + ")"
     })
     if (i === 0) {
       chordBox.click()
@@ -716,7 +710,7 @@ async function playProgression(progression, bpm = 60) {
 
   for (const chord of progression) {
     console.log("Playing chord:", chord)
-    playChord(chord)
+    playChord(chord, 0)
     await sleep(beatMs)
   }
 }

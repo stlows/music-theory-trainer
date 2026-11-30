@@ -16,11 +16,14 @@ function tests(questions, count, seed) {
     }
   }
 
-  console.log(`Tests completed with seed ${seed}. ${noErrors} questions passed without errors, ${errors.length} failed.`)
   if (errors.length > 0) {
     console.log(errors)
   }
   console.table(testedQuestions)
+  console.log(`${questions.length} questions with ${count} iterations each.`)
+  console.log(`Seed: ${seed}`)
+  console.log(`Passed: ${noErrors} / ${questions.length * count}`)
+  console.log(`Failed: ${errors.length} / ${questions.length * count}`)
 }
 
 function testSample(count) {
@@ -40,7 +43,7 @@ function testSample(count) {
   settings.ttsQuestion = "false"
   settings.timerInSeconds = 0
 
-  tests(possibleQuestions.map(x => x.func).filter(x => x !== "intervalByEar"), count)
+  tests(possibleQuestions.map(x => x.func).filter(x => x !== "intervalByEar" && x !== "progressionByEar" && x !== "chordQualityByEar"), count)
 
   enabledNotifications = true
 

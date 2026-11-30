@@ -18,6 +18,12 @@ class SeededRandom {
     return list[this.int(list.length)]
   }
 
+  chooseManyWithRepetition(list, count) {
+    return Array.from({ length: count }, () => {
+      return this.chooseOne(list)
+    })
+  }
+
   chooseOneWithAttraction(list, current) {
     if (Math.abs(cumulativeDistribution.at(-1) - 1) > 0.00001) {
       throw new Error("Cumulative distribution function must end with 1. Found " + cumulativeDistribution.at(-1))
