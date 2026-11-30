@@ -404,11 +404,7 @@ function nthNoteInKey(seededRandom) {
 
 function chordsInProgression(seededRandom) {
   let key = seededRandom.chooseOne(settings.roots)
-  const chords = [1, 2, 3, 4, 5, 6]
-    .sort((a, b) => {
-      return seededRandom.next() - 0.5
-    })
-    .slice(0, 4)
+  const chords = seededRandom.chooseManyWithRepetition([1, 2, 3, 4, 5, 6], 4)
   const progression = join(chords.map(getRoman))
   let questionText = t("chordsInProgression")(key, progression)
   createQuestion({
@@ -422,11 +418,7 @@ function chordsInProgression(seededRandom) {
 
 function transposition(seededRandom) {
   let key = seededRandom.chooseOne(settings.roots)
-  const chords = [1, 2, 3, 4, 5, 6]
-    .sort((a, b) => {
-      return seededRandom.next() - 0.5
-    })
-    .slice(0, 4)
+  const chords = seededRandom.chooseManyWithRepetition([1, 2, 3, 4, 5, 6], 4)
   const progression = join(chords.map(x => getChordDegree(key, x)))
   let newKey = seededRandom.chooseOne(settings.roots)
   while (settings.roots.length > 1 && newKey == key) {
@@ -537,10 +529,6 @@ function intervalByEar(seededRandom) {
   createQuestion({
     questionText,
     answerNode,
-    //indices: [indice1, indice2],
-    // answerText: `${t(Object.keys(notes[0])[interval])} - Basse: ${printNote(allNotes[bassIndex])} - High note: ${printNote(
-    //   allNotes[bassIndex + interval]
-    // )} `,
     autoAnswer: true,
   })
   return { questionText, key: "NA" }
@@ -667,9 +655,10 @@ function progressionByEar(seededRandom) {
   }
   let startMidi = 60 + keyOffset[key]
 
-  let chordMidis = chords.map(chord => romanChordNotes[getRoman(chord)].map(interval => interval + startMidi))
+  let chordMidis = chords.map(chord => seededRandom.chooseOne(romanChordNotes[getRoman(chord)]).map(interval => interval + startMidi))
+  const chordProgressionTempo = 115
 
-  playProgression(chordMidis, 110)
+  playProgression(chordMidis, chordProgressionTempo)
 
   let answerNode = div()
 
@@ -692,7 +681,7 @@ function progressionByEar(seededRandom) {
   replay.classList.add("gameBtn")
   replay.classList.add("small")
   replay.classList.add("mb-small")
-  replay.addEventListener("click", () => playProgression(chordMidis, 60))
+  replay.addEventListener("click", () => playProgression(chordMidis, chordProgressionTempo))
   answerNode.appendChild(replay)
 
   return createQuestion({
