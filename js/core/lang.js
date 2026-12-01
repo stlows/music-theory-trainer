@@ -178,6 +178,7 @@ const res = {
   oui: { fr: "Oui", en: "Yes" },
   non: { fr: "Non", en: "No" },
   replay: { fr: "Rejouer", en: "Replay" },
+  revealTonic: { fr: "Révéler la tonique", en: "Reveal the tonic" },
   whatIsThisInterval: { fr: "Quel est cet intervalle ?", en: "What is this interval ?" },
   intervalByEarDescription: { fr: "👂 Pratiquez vos intervalles à l'oreille", en: "👂 Interval ear training" },
   instrument: { fr: "Instrument (Pratique à l'oreille)", en: "Instrument (Ear training)" },

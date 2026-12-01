@@ -13,7 +13,17 @@ function chordQualityByEar(seededRandom) {
     answerTts: noteToSpeech(key) + " " + t(accord.type.tts),
   })
 
-  questionWrapper.appendChild(replayButton(() => playChord(midis), "mt"))
+  const replay = replayButton(() => playChord(midis), "mt")
+  replay.classList.add("mr")
+  questionWrapper.appendChild(replay)
+
+  const revealTonic = gameButton(t("revealTonic"), "mt")
+  revealTonic.addEventListener("click", (e) => {
+    e.stopPropagation()
+    revealTonic.innerText = `${t("tonique")} : ${printNote(key)}`
+    revealTonic.disabled = true
+  })
+  questionWrapper.appendChild(revealTonic)
 
   return { questionText, key }
 }
