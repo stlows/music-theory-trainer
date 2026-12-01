@@ -18,7 +18,7 @@ const possibleTiming = [
   { name: "Rest Triplet", notation: "(3z2B2B2", text: "tri plet" },
 ]
 
-function pianoRythm() {
+function pianoRythm(seededRandom) {
   let el = div()
   let staffDiv = div()
   let staffwidth = document.getElementById("game").scrollWidth - 50
@@ -27,7 +27,7 @@ function pianoRythm() {
   for (let measure = 0; measure < 1; measure++) {
     let notes = []
     for (let beat = 0; beat < 4; beat++) {
-      notes.push(chooseOne(possibleTiming.filter((x) => settings.pianoRythm.includes(x.name))))
+      notes.push(seededRandom.chooseOne(possibleTiming.filter((x) => settings.pianoRythm.includes(x.name))))
     }
     measures.push(notes)
   }

@@ -98,26 +98,26 @@ ${patternString}
   return abcString;
 }
 
-function getRandomPattern() {
+function getRandomPattern(seededRandom) {
   let pattern = "";
   for (let i = 0; i < 4; i++) {
-    pattern += chooseOne("xd ") + chooseOne("u ");
+    pattern += seededRandom.chooseOne("xd ") + seededRandom.chooseOne("u ");
   }
   return { name: t("randomPattern"), pattern };
 }
 
-function addPatternToPartition(questionEl) {
-  const chord = getChord();
+function addPatternToPartition(questionEl, seededRandom) {
+  const chord = getChord(seededRandom);
   const partitionEl = questionEl.querySelector(".partition");
-  const pattern = Math.random() < 0.5 ? getRandomPattern() : chooseOne(patterns);
+  const pattern = seededRandom.next() < 0.5 ? getRandomPattern(seededRandom) : seededRandom.chooseOne(patterns);
   const patternEl = createPattern(pattern, chord);
   partitionEl.appendChild(patternEl);
   return { pattern, chord };
 }
 
-function getChord() {
+function getChord(seededRandom) {
   if (settings.progressionChords == "practice") {
-    return chooseOne(possibleProgressionChords);
+    return seededRandom.chooseOne(possibleProgressionChords);
   }
   return settings.progressionChords;
 }
@@ -140,15 +140,15 @@ function getSound(chord) {
 }
 
 
-function strummingQuestion() {
+function strummingQuestion(seededRandom) {
   const questionWrapper = div("question");
   const partition = div("partition");
   const tempo = t("tempo")(settings.tempo, settings.repeats, settings.progressionChords);
   questionWrapper.appendChild(h4(tempo));
 
   questionWrapper.appendChild(partition);
-  let currentPattern = addPatternToPartition(questionWrapper);
-  let nextPattern = addPatternToPartition(questionWrapper);
+  let currentPattern = addPatternToPartition(questionWrapper, seededRandom);
+  let nextPattern = addPatternToPartition(questionWrapper, seededRandom);
   let sound = false;
   questionWrapper.appendChild(soundToggle(t("sound"), sound, (isOn) => (sound = isOn)));
   let metronome = true;
@@ -207,7 +207,7 @@ function strummingQuestion() {
 
         if (repeatTimes >= parseInt(settings.repeats) * 8) {
           currentPattern = { ...nextPattern };
-          nextPattern = addPatternToPartition(questionWrapper);
+          nextPattern = addPatternToPartition(questionWrapper, seededRandom);
           repeatTimes = 0;
           currentPartition++;
           partition.style.transform = `translateX(${-337 * currentPartition}px)`;
