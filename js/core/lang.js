@@ -178,6 +178,7 @@ const res = {
   oui: { fr: "Oui", en: "Yes" },
   non: { fr: "Non", en: "No" },
   replay: { fr: "Rejouer", en: "Replay" },
+  revealTonic: { fr: "Révéler la tonique", en: "Reveal the tonic" },
   whatIsThisInterval: { fr: "Quel est cet intervalle ?", en: "What is this interval ?" },
   intervalByEarDescription: { fr: "👂 Pratiquez vos intervalles à l'oreille", en: "👂 Interval ear training" },
   instrument: { fr: "Instrument (Pratique à l'oreille)", en: "Instrument (Ear training)" },
@@ -253,7 +254,7 @@ const res = {
   hanonExerciseDescription: { fr: "🎹 Pratiquez les exercices de Hanon au piano", en: "🎹 Practice Hanon exercises on piano" },
   hanonExerciseQuestion: {
     fr: (exercise, key) => `Jouez l'exercice de Hanon #${exercise} en ${key}.`,
-    en: (exercise, key) => `Play Hanon Exercice ${exercise.name} in the key of ${key}.`,
+    en: (exercise, key) => `Play Hanon Exercice #${exercise} in the key of ${key}.`,
   },
   melodyByEarDescription: { fr: "👂 Mélodie à l'oreille", en: "👂 Melody by ear" },
   indice1: { fr: "Révélez la première note", en: "Reveal first note" },

@@ -18,7 +18,7 @@ const possibleTiming = [
   { name: "Rest Triplet", notation: "(3z2B2B2", text: "tri plet" },
 ]
 
-function pianoRythm() {
+function pianoRythm(seededRandom) {
   let el = div()
   let staffDiv = div()
   let staffwidth = document.getElementById("game").scrollWidth - 50
@@ -27,7 +27,7 @@ function pianoRythm() {
   for (let measure = 0; measure < 1; measure++) {
     let notes = []
     for (let beat = 0; beat < 4; beat++) {
-      notes.push(chooseOne(possibleTiming.filter((x) => settings.pianoRythm.includes(x.name))))
+      notes.push(seededRandom.chooseOne(possibleTiming.filter((x) => settings.pianoRythm.includes(x.name))))
     }
     measures.push(notes)
   }
@@ -126,12 +126,10 @@ let beatPlaying = false
 async function playBeats(notes) {
   for (const staffNote of notes) {
     if (!staffNote.rest) {
-      klack.pause()
-      klack.currentTime = 0
-      klack.play()
+      restartAudio(klack)
     }
     if (beatPlaying) {
-      await wait((60000 / metronomeTempo) * staffNote.duration * 4)
+      await sleep((60000 / metronomeTempo) * staffNote.duration * 4)
     }
   }
   if (beatPlaying) {
@@ -139,13 +137,6 @@ async function playBeats(notes) {
   }
 }
 
-function wait(ms) {
-  return new Promise(function (resolve, reject) {
-    setTimeout(() => {
-      resolve()
-    }, ms)
-  })
-}
 
 function addMetronomeControl(delta, question, metronomeEl) {
   const control = h4((delta > 0 ? "+" : "") + delta.toString())

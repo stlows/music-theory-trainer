@@ -1,3 +1,9 @@
+function melodyByEar(seededRandom) {
+  let measureCount = screen.width < 700 ? 2 : 4
+  let key = getRandomEnharmonicKey(seededRandom)
+  return { questionText: dictee(seededRandom, { M: 4, measureCount, key }), key }
+}
+
 const possibleBeat = {
   2: [[2], [1, 1], [0.5, 0.5, 1], [1, 0.5, 0.5]],
 
@@ -39,7 +45,6 @@ function degreesGapToMidiOffset(startDegree, gapInDegrees) {
   return scaleSemitones[targetIndex] - scaleSemitones[startIndex] + octaveShift * 12
 }
 
-const keyOffset = { C: 0, "D♭": 1, D: 2, "E♭": 3, E: 4, F: 5, "F♯": 6, G: 7, "A♭": -4, A: -3, B: -1, "B♭": -2 }
 function generateMeasure(seeded, startDegree, startMidi, beatCount, measure, key) {
   let rythm = seeded.chooseOne(possibleBeat[beatCount])
   let melodyNotes = []
@@ -122,8 +127,8 @@ async function playMeasures(start, end, melodyNotes) {
     await playPianoNotes(
       melodyNotes.filter((x) => x.measure >= start && x.measure <= end),
       60,
-      (kickBefore = 0),
-      checkStop = () => !dicteePlaying
+      0, // kickBefore
+      () => !dicteePlaying // checkStop
     )
   }
 }
@@ -169,10 +174,7 @@ K:${key.replace("♭", "b").replace("♯", "#")}
 `
 
   let startDegree = 0
-  if (keyOffset[key] == undefined) {
-    throw new Error(`Cette clé ${key} n'est pas prise en compte pour la dictée.`)
-  }
-  let startMidi = 60 + keyOffset[key]
+  let startMidi = startMidiForKey(key)
   let melodyNotes = []
   for (let measure = 0; measure < measureCount; measure++) {
     melodyNotes.push(...generateMeasure(seededRandom, startDegree, startMidi, M, measure, key))
@@ -207,10 +209,7 @@ K:${key.replace("♭", "b").replace("♯", "#")}
   playStopControls.appendChild(playFromBars)
   answerDiv.appendChild(controls)
 
-  let stopButton = document.createElement("button")
-  stopButton.classList.add("gameBtn")
-  stopButton.classList.add("small")
-  stopButton.innerText = t("stopBars")
+  let stopButton = gameButton(t("stopBars"))
   stopButton.disabled = true
   stopButton.addEventListener("click", () => {
     if (dicteePlaying) {
@@ -224,11 +223,8 @@ K:${key.replace("♭", "b").replace("♯", "#")}
 
   for (let i = 0; i < measureCount; i++) {
 
-    const buttonPlayFrom = document.createElement("button");
-    buttonPlayFrom.classList.add("gameBtn")
-    buttonPlayFrom.classList.add("small")
+    const buttonPlayFrom = gameButton(t("playFrom") + " " + (i + 1))
     buttonPlayFrom.style = "margin-right: 10px"
-    buttonPlayFrom.innerText = t("playFrom") + " " + (i + 1)
     buttonPlayFrom.addEventListener("click", () => {
 
       if (!dicteePlaying) {
@@ -243,20 +239,15 @@ K:${key.replace("♭", "b").replace("♯", "#")}
     playFromBars.appendChild(buttonPlayFrom)
   }
 
-
-
   playStopControls.appendChild(stopButton)
   controls.appendChild(playStopControls)
 
   let barShowControls = div("grid")
   barShowControls.style = "display: grid; gap: 5px; grid-template-columns: 1fr 1fr"
   for (let i = 0; i < measureCount; i++) {
-    let firstNote = document.createElement("button")
-    firstNote.classList.add("gameBtn")
-    firstNote.classList.add("small")
+    let firstNote = gameButton(t("showFirstNote") + (i + 1))
     firstNote.style = "margin-right: 10px"
     let measureParam = measuresParams.find((x) => x.measure == i)
-    firstNote.innerText = t("showFirstNote") + (i + 1)
     if (i == 0) {
       firstNote.innerText = t("showFullBar") + (i + 1)
     }

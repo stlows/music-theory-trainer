@@ -36,7 +36,6 @@ function cumulativeDistribution(splitCount, dy){
   return density
 }
 
-
 /**
  * Build a mean-reverting cumulative distribution over discrete values [-maxGap..maxGap].
  *
@@ -103,3 +102,19 @@ function buildMeanRevertingCDF(maxGap, currentValue, opts = {}) {
   return { values, probs, cdf };
 }
 ``
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+function log(msg, type = "success") {
+  const params = new URLSearchParams(window.location.search)
+  const isDebug = params.get("debug") === "true" || settings.debug === "true"
+  const fullDebug = params.get("debug") === "full" || settings.debug === "full"
+  if (isDebug || fullDebug) {
+    console.log(msg)
+    if (fullDebug) {
+      notify(msg, type)
+    }
+  }
+}

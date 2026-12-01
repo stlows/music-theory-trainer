@@ -98,26 +98,26 @@ ${patternString}
   return abcString;
 }
 
-function getRandomPattern() {
+function getRandomPattern(seededRandom) {
   let pattern = "";
   for (let i = 0; i < 4; i++) {
-    pattern += chooseOne("xd ") + chooseOne("u ");
+    pattern += seededRandom.chooseOne("xd ") + seededRandom.chooseOne("u ");
   }
   return { name: t("randomPattern"), pattern };
 }
 
-function addPatternToPartition(questionEl) {
-  const chord = getChord();
+function addPatternToPartition(questionEl, seededRandom) {
+  const chord = getChord(seededRandom);
   const partitionEl = questionEl.querySelector(".partition");
-  const pattern = Math.random() < 0.5 ? getRandomPattern() : chooseOne(patterns);
+  const pattern = seededRandom.next() < 0.5 ? getRandomPattern(seededRandom) : seededRandom.chooseOne(patterns);
   const patternEl = createPattern(pattern, chord);
   partitionEl.appendChild(patternEl);
   return { pattern, chord };
 }
 
-function getChord() {
+function getChord(seededRandom) {
   if (settings.progressionChords == "practice") {
-    return chooseOne(possibleProgressionChords);
+    return seededRandom.chooseOne(possibleProgressionChords);
   }
   return settings.progressionChords;
 }
@@ -139,48 +139,20 @@ function getSound(chord) {
   return sound;
 }
 
-const slap = new Audio("assets/Acoustic/slap.mp3");
-const pling = new Audio("assets/pling.mp3");
-const klack = new Audio("assets/klack.mp3");
 
-function strummingQuestion() {
+function strummingQuestion(seededRandom) {
   const questionWrapper = div("question");
   const partition = div("partition");
   const tempo = t("tempo")(settings.tempo, settings.repeats, settings.progressionChords);
   questionWrapper.appendChild(h4(tempo));
 
   questionWrapper.appendChild(partition);
-  let currentPattern = addPatternToPartition(questionWrapper);
-  let nextPattern = addPatternToPartition(questionWrapper);
-  const soundEl = h4(`${t("sound")}: 🔈`);
-  soundEl.classList.add("soundSetting");
-  questionWrapper.appendChild(soundEl);
+  let currentPattern = addPatternToPartition(questionWrapper, seededRandom);
+  let nextPattern = addPatternToPartition(questionWrapper, seededRandom);
   let sound = false;
-  soundEl.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (sound) {
-      sound = false;
-      soundEl.innerText = `${t("sound")}: 🔈`;
-    } else {
-      sound = true;
-      soundEl.innerText = `${t("sound")}: 🔊`;
-    }
-  });
-
-  const metronomeEl = h4(`${t("metronome")}: 🔊`);
-  metronomeEl.classList.add("soundSetting");
+  questionWrapper.appendChild(soundToggle(t("sound"), sound, (isOn) => (sound = isOn)));
   let metronome = true;
-  questionWrapper.appendChild(metronomeEl);
-  metronomeEl.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (metronome) {
-      metronome = false;
-      metronomeEl.innerText = `${t("metronome")}: 🔈`;
-    } else {
-      metronome = true;
-      metronomeEl.innerText = `${t("metronome")}: 🔊`;
-    }
-  });
+  questionWrapper.appendChild(soundToggle(t("metronome"), metronome, (isOn) => (metronome = isOn)));
 
   const instruction = p(t("clickToStart"));
   questionWrapper.appendChild(instruction);
@@ -206,41 +178,27 @@ function strummingQuestion() {
         activeTempo.classList.add("active");
 
         if (metronome && currentTempo % 2 === 0) {
-          klack.pause();
-          klack.currentTime = 0;
-          klack.play();
+          restartAudio(klack);
         }
         if (metronome && currentTempo === 0) {
-          pling.pause();
-          pling.currentTime = 0;
-          pling.play();
+          restartAudio(pling);
         }
 
         if (sound) {
           if (settings.plingAtFirstTempo && currentTempo === 0) {
-            pling.pause();
-            pling.currentTime = 0;
-            pling.play();
+            restartAudio(pling);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "d") {
-            const down = getSound(currentPattern.chord).down;
-            down.pause();
-            down.currentTime = 0;
-            down.play();
+            restartAudio(getSound(currentPattern.chord).down);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "u") {
-            const up = getSound(currentPattern.chord).up;
-            up.pause();
-            up.currentTime = 0;
-            up.play();
+            restartAudio(getSound(currentPattern.chord).up);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "x") {
-            slap.pause();
-            slap.currentTime = 0;
-            slap.play();
+            restartAudio(slap);
           }
         }
 
@@ -249,7 +207,7 @@ function strummingQuestion() {
 
         if (repeatTimes >= parseInt(settings.repeats) * 8) {
           currentPattern = { ...nextPattern };
-          nextPattern = addPatternToPartition(questionWrapper);
+          nextPattern = addPatternToPartition(questionWrapper, seededRandom);
           repeatTimes = 0;
           currentPartition++;
           partition.style.transform = `translateX(${-337 * currentPartition}px)`;
@@ -267,14 +225,3 @@ function strummingQuestion() {
 
   return { questionText: "Strumming", key: "NA" }
 }
-
-function printAllStrumming() {
-  const patternsEl = document.getElementById("patterns");
-  patternsEl.innerHTML = "";
-  for (let patternIndex = 0; patternIndex < patterns.length; patternIndex++) {
-    let patternEl = createPattern(patterns[patternIndex], printNote("C"));
-    patternsEl.appendChild(patternEl);
-  }
-}
-
-printAllStrumming();
