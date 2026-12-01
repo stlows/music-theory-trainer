@@ -61,7 +61,6 @@ async function playProgression(progression, bpm = 60) {
   const beatMs = 60000 / bpm * 4
 
   for (const chord of progression) {
-    console.log("Playing chord:", chord)
     playChord(chord, 0)
     await sleep(beatMs)
   }
