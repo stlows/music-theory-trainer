@@ -15,5 +15,5 @@ function chordQualityByEar(seededRandom) {
 
   questionWrapper.appendChild(replayButton(() => playChord(midis), "mt"))
 
-  return questionWrapper
+  return { questionText, key }
 }

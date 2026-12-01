@@ -30,11 +30,13 @@ function progressionByEar(seededRandom) {
 
   answerNode.appendChild(replayButton(() => playProgression(chordMidis, chordProgressionTempo)))
 
-  return createQuestion({
-    questionText: t("whatIsThisProgression")(key),
+  let questionText = t("whatIsThisProgression")(key)
+  createQuestion({
+    questionText,
     answerNode: answerNode,
     notTimed: true,
     autoAnswer: true,
   })
+  return { questionText, key }
 
 }
