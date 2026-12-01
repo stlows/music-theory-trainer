@@ -1,6 +1,6 @@
 function relativeKey(seededRandom) {
   let key = seededRandom.chooseOne(settings.roots)
-  let questionText, answerText
+  let questionText, answerText, questionTts, answerTts
   if (seededRandom.next() < 0.5) {
     questionText = t("relativeKey")(key, "m")
     answerText = getChordDegree(key, 6)

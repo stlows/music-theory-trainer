@@ -1,7 +1,7 @@
 function nthNoteInKey(seededRandom) {
   let key = seededRandom.chooseOne(settings.roots)
   const degree = seededRandom.int(7, 1)
-  let questionText, answerText
+  let questionText, answerText, questionTts, answerTts
   if (seededRandom.next() < 0.5) {
     questionText = t("nthNoteInKey")(key, getRoman(degree))
     answerText = getChordDegree(key, degree)

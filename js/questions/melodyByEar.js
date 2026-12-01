@@ -127,8 +127,8 @@ async function playMeasures(start, end, melodyNotes) {
     await playPianoNotes(
       melodyNotes.filter((x) => x.measure >= start && x.measure <= end),
       60,
-      (kickBefore = 0),
-      checkStop = () => !dicteePlaying
+      0, // kickBefore
+      () => !dicteePlaying // checkStop
     )
   }
 }
