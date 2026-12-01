@@ -1,6 +1,6 @@
 function chordSimilarities(seededRandom) {
-  const accord1 = getRandomChord(seededRandom)
-  const accord2 = getRandomChord(seededRandom)
+  const accord1 = getRandomChord(seededRandom).accord
+  const accord2 = getRandomChord(seededRandom).accord
   const notes1 = [...accord1.notes]
   const notes2 = [...accord2.notes]
 

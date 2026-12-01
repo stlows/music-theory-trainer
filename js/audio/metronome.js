@@ -26,9 +26,7 @@ function startMetronome(callbackEachBeat = undefined) {
   stopMetronome()
   metronomeId = setInterval(() => {
     kickdrum.volume = metronomeVolume
-    kickdrum.pause()
-    kickdrum.currentTime = 0
-    kickdrum.play()
+    restartAudio(kickdrum)
     if (callbackEachBeat) {
       callbackEachBeat(beat)
     }

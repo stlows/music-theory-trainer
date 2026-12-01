@@ -1,3 +1,26 @@
+// Effets sonores partagés (strumming, rythme)
+const slap = new Audio("assets/Acoustic/slap.mp3")
+const pling = new Audio("assets/pling.mp3")
+const klack = new Audio("assets/klack.mp3")
+
+// Rejoue un son depuis le début
+function restartAudio(audio) {
+  audio.pause()
+  audio.currentTime = 0
+  audio.play()
+}
+
+// Lit un texte avec la voix fr-CA (voir bootstrap.js)
+function speak(text, onEnd) {
+  let utterance = new SpeechSynthesisUtterance(text)
+  utterance.lang = "fr-CA"
+  utterance.voice = voice
+  if (onEnd) {
+    utterance.onend = onEnd
+  }
+  window.speechSynthesis.speak(utterance)
+}
+
 const pianoSamples = {}
 function loadPianoAudios() {
   for (const [note, src] of Object.entries(instruments.piano)) {

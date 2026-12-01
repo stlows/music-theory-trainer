@@ -126,12 +126,10 @@ let beatPlaying = false
 async function playBeats(notes) {
   for (const staffNote of notes) {
     if (!staffNote.rest) {
-      klack.pause()
-      klack.currentTime = 0
-      klack.play()
+      restartAudio(klack)
     }
     if (beatPlaying) {
-      await wait((60000 / metronomeTempo) * staffNote.duration * 4)
+      await sleep((60000 / metronomeTempo) * staffNote.duration * 4)
     }
   }
   if (beatPlaying) {
@@ -139,13 +137,6 @@ async function playBeats(notes) {
   }
 }
 
-function wait(ms) {
-  return new Promise(function (resolve, reject) {
-    setTimeout(() => {
-      resolve()
-    }, ms)
-  })
-}
 
 function addMetronomeControl(delta, question, metronomeEl) {
   const control = h4((delta > 0 ? "+" : "") + delta.toString())

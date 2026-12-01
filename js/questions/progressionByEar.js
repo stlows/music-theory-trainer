@@ -4,10 +4,7 @@ function progressionByEar(seededRandom) {
   let numberOfChords = 4
   const chords = seededRandom.chooseManyWithRepetition([1, 2, 3, 5, 6], numberOfChords - 1)
   chords.unshift(1) // always start with the tonic
-  if (keyOffset[key] == undefined) {
-    throw new Error(`Cette clé ${key} n'est pas prise en compte pour la dictée.`)
-  }
-  let startMidi = 60 + keyOffset[key]
+  let startMidi = startMidiForKey(key)
 
   let chordMidis = chords.map(chord => seededRandom.chooseOne(romanChordNotes[getRoman(chord)]).map(interval => interval + startMidi))
   const chordProgressionTempo = 115
@@ -31,12 +28,7 @@ function progressionByEar(seededRandom) {
   }
   answerNode.appendChild(chordBoxesWrapper)
 
-  let replay = button(t("replay"))
-  replay.classList.add("gameBtn")
-  replay.classList.add("small")
-  replay.classList.add("mb-small")
-  replay.addEventListener("click", () => playProgression(chordMidis, chordProgressionTempo))
-  answerNode.appendChild(replay)
+  answerNode.appendChild(replayButton(() => playProgression(chordMidis, chordProgressionTempo)))
 
   return createQuestion({
     questionText: t("whatIsThisProgression")(key),

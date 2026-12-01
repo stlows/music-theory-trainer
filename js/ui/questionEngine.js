@@ -138,10 +138,7 @@ function createQuestion({ questionText, answerText, extraInfos, answerNode, ligh
   }
 
   if (questionTts && settings.ttsQuestion == "true") {
-    let utterance = new SpeechSynthesisUtterance(questionTts)
-    utterance.lang = "fr-CA"
-    utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
+    speak(questionTts)
   }
 
   let timeoutId = 0
@@ -160,11 +157,7 @@ function createQuestion({ questionText, answerText, extraInfos, answerNode, ligh
       questionWrapper.classList.add("answered")
       clearInterval(timeoutId)
       if (answerTts && settings.ttsQuestion == "true") {
-        let utterance = new SpeechSynthesisUtterance(answerTts)
-        utterance.lang = "fr-CA"
-        utterance.voice = voice
-        utterance.onend = checkContinuousQuestion
-        window.speechSynthesis.speak(utterance)
+        speak(answerTts, checkContinuousQuestion)
       } else {
         checkContinuousQuestion()
       }

@@ -11,12 +11,14 @@ function getRandomEnharmonicKey(seededRandom) {
   return seededRandom.chooseOne(settings.roots.filter((x) => enharmonicKeys.indexOf(x) > -1))
 }
 
+// Tonique parmi settings.roots puis accord parmi settings.accords (ordre des tirages fixe : rejouable par seed)
 function getRandomChord(seededRandom) {
-  const noteIndex = getRandomRootIndex(seededRandom)
+  const key = seededRandom.chooseOne(settings.roots)
+  const noteIndex = keyIndex(key)
   const accordSettingsIndex = seededRandom.int(settings.accords.length)
   const accordIndex = accords.findIndex((x) => x.name === settings.accords[accordSettingsIndex])
   const accord = getAccord(noteIndex, accordIndex)
-  return accord
+  return { key, noteIndex, accordIndex, accord }
 }
 
 Array.prototype.sortEnharmonicFirst = function () {
@@ -64,3 +66,16 @@ function noteToMidiNumber(note, octave, key = "C") {
 }
 
 const keyOffset = { C: 0, "D♭": 1, D: 2, "E♭": 3, E: 4, F: 5, "F♯": 6, G: 7, "A♭": -4, A: -3, B: -1, "B♭": -2 }
+
+// Note MIDI de la tonique autour du Do central (60) pour une tonalité
+function startMidiForKey(key) {
+  if (keyOffset[key] == undefined) {
+    throw new Error(`Cette clé ${key} n'est pas prise en compte pour la dictée.`)
+  }
+  return 60 + keyOffset[key]
+}
+
+// "C#4" -> "C♯4"
+function midiToDisplayNote(midi) {
+  return midiToPianoNote(midi).replace(/#/g, "♯").replace(/b/g, "♭")
+}

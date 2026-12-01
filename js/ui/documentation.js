@@ -1,3 +1,8 @@
+// <select> de toutes les toniques, tonalités enharmoniques en premier
+function keyRootSelect(attributes) {
+  return select([...new Set(notes.map((n) => n.root))].sortEnharmonicFirst(), attributes)
+}
+
 function printAllGammes() {
   const gammesEl = document.getElementById("gammes")
   gammesEl.innerHTML = ""
@@ -13,7 +18,7 @@ function printAllGammes() {
     ],
     { id: "gammeSelect", style: "margin-right: 10px;" }
   )
-  const keySelect = select([...new Set(notes.map((n) => n.root))].sortEnharmonicFirst(), { id: "keyGammeSelect" })
+  const keySelect = keyRootSelect({ id: "keyGammeSelect" })
   const gammeSelectorResult = div("")
   gammeSelectorResult.id = "gammeSelectorResult"
 
@@ -72,7 +77,7 @@ function printAllAccords() {
     ],
     { id: "accordSelect" }
   )
-  const keySelect = select([...new Set(notes.map((n) => n.root))].sortEnharmonicFirst(), { id: "keyAccordSelect", style: "margin-right: 10px;" })
+  const keySelect = keyRootSelect({ id: "keyAccordSelect", style: "margin-right: 10px;" })
   const accordSelectorResult = div("")
   accordSelectorResult.id = "accordSelectorResult"
 
@@ -142,7 +147,7 @@ function printAllIntervalles() {
     ],
     { id: "intervalleSelect", style: "margin-right: 10px;" }
   )
-  const keySelect = select([...new Set(notes.map((n) => n.root))].sortEnharmonicFirst(), { id: "keyIntervalleSelect" })
+  const keySelect = keyRootSelect({ id: "keyIntervalleSelect" })
   const intervalleSelectorResult = div("")
   intervalleSelectorResult.id = "intervalleSelectorResult"
 

@@ -7,43 +7,34 @@ function intervalByEar(seededRandom) {
   let questionText = t("whatIsThisInterval")
 
   let forceOctaveBreaks = interval >= 14 ? [1] : []
-  let indice1Div = div()
-  indice1Div.appendChild(p(midiToPianoNote(bassIndex).replace(/#/g, "♯").replace(/b/g, "♭")))
-  if (settings.showNotes.includes("piano")) {
-    let pianoWrapper = createPiano(
-      { notes: [midiToPianoNote(bassIndex)], min: midiToPianoNote(bassIndex - 5), max: midiToPianoNote(bassIndex + maxInterval + 5), forceOctaveBreaks },
-      false,
-      (fullNoteGiven = true)
-    )
-    indice1Div.appendChild(pianoWrapper._svg)
-  }
-  if (settings.showNotes.includes("staff")) {
-    indice1Div.appendChild(simpleNotesStaff([midiToPianoNote(bassIndex)]), stacked = false, forceOctaveBreaks)
+
+  // Indice : texte(s) + piano/portée avec les notes MIDI données
+  function indiceNode(texts, midis) {
+    const el = div()
+    texts.forEach((text) => el.appendChild(p(text)))
+    const pianoNotes = midis.map(midiToPianoNote)
+    if (settings.showNotes.includes("piano")) {
+      let pianoWrapper = createPiano(
+        { notes: pianoNotes, min: midiToPianoNote(bassIndex - 5), max: midiToPianoNote(bassIndex + maxInterval + 5), forceOctaveBreaks },
+        false,
+        true
+      )
+      el.appendChild(pianoWrapper._svg)
+    }
+    if (settings.showNotes.includes("staff")) {
+      el.appendChild(simpleNotesStaff(pianoNotes))
+    }
+    return el
   }
 
-  let indice2Div = div()
-  indice2Div.appendChild(p(midiToPianoNote(bassIndex).replace(/#/g, "♯").replace(/b/g, "♭") + " - " + midiToPianoNote(bassIndex + interval).replace(/#/g, "♯").replace(/b/g, "♭")))
-  indice2Div.appendChild(p(interval))
-  if (settings.showNotes.includes("piano")) {
-    let pianoWrapper = createPiano(
-      { notes: [midiToPianoNote(bassIndex), midiToPianoNote(bassIndex + interval)], min: midiToPianoNote(bassIndex - 5), max: midiToPianoNote(bassIndex + maxInterval + 5), forceOctaveBreaks },
-      false,
-      (fullNoteGiven = true)
-    )
-    indice2Div.appendChild(pianoWrapper._svg)
-  }
-  if (settings.showNotes.includes("staff")) {
-    indice2Div.appendChild(simpleNotesStaff([midiToPianoNote(bassIndex), midiToPianoNote(bassIndex + interval)]), stacked = false, forceOctaveBreaks)
-  }
+  let indice1Div = indiceNode([midiToDisplayNote(bassIndex)], [bassIndex])
+  let indice2Div = indiceNode(
+    [midiToDisplayNote(bassIndex) + " - " + midiToDisplayNote(bassIndex + interval), interval],
+    [bassIndex, bassIndex + interval]
+  )
 
   let answerNode = div()
-
-  const replay = button(t("replay"))
-  replay.classList.add("gameBtn")
-  replay.classList.add("small")
-  replay.classList.add("mb-small")
-  replay.addEventListener("click", () => playNotes(bassIndex, interval))
-  answerNode.appendChild(replay)
+  answerNode.appendChild(replayButton(() => playNotes(bassIndex, interval)))
 
   let indices = [indice1Div, indice2Div]
 
