@@ -96,3 +96,36 @@ V:LH clef=bass
 
   return header + 'V:RH\n' + rhStr + '\nV:LH\n' + lhStr
 }
+
+function hanonExercise(seededRandom) {
+  const exercise = seededRandom.chooseOne(hanonExercises)
+  const rootIndex = getRandomRootIndex(seededRandom)
+  const key = notes[rootIndex].root.replace("♯", "#").replace("♭", "b")
+
+  let staffDiv = hanonStaff(key, exercise)
+
+  let questionText = t("hanonExerciseQuestion")(exercise.name, printNote(key))
+  let question = createQuestion({
+    light: true,
+    questionText,
+    answerNode: staffDiv,
+    autoAnswer: true,
+  })
+  return { questionText, key: notes[rootIndex].root }
+}
+
+function hanonStaff(key, hanonExercice) {
+
+  const el = div()
+  const hanonABC = generateHanonABC({
+    key,
+    barsPerLine: 2,
+    lastAscending: 6,
+    lastDescending: 0,
+    ...hanonExercice,
+  })
+
+  let staffwidth = Math.min(screen.width * 0.65, 600)
+  ABCJS.renderAbc(el, hanonABC, { scale: 1.4, selectTypes: [], add_classes: false, staffwidth })
+  return el
+}

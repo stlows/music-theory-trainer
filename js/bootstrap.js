@@ -1,3 +1,4 @@
+printAllStrumming();
 checkSettingsInUrl()
 checkQuestionInUrl()
 let voice = null
@@ -40,7 +41,6 @@ function removeSettingsFromUrl() {
   window.history.replaceState({}, document.title, url.toString())
 }
 
-
 function checkQuestionInUrl() {
   const url = new URL(window.location)
   const questionFunc = url.searchParams.get("question")
@@ -70,11 +70,3 @@ function loadVoices() {
     )
   })
 }
-
-const pianoSamples = {}
-function loadPianoAudios() {
-  for (const [note, src] of Object.entries(instruments.piano)) {
-    pianoSamples[note] = new Audio(src)
-  }
-}
-loadPianoAudios()

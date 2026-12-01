@@ -267,14 +267,3 @@ function strummingQuestion() {
 
   return { questionText: "Strumming", key: "NA" }
 }
-
-function printAllStrumming() {
-  const patternsEl = document.getElementById("patterns");
-  patternsEl.innerHTML = "";
-  for (let patternIndex = 0; patternIndex < patterns.length; patternIndex++) {
-    let patternEl = createPattern(patterns[patternIndex], printNote("C"));
-    patternsEl.appendChild(patternEl);
-  }
-}
-
-printAllStrumming();
