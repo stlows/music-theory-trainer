@@ -253,7 +253,7 @@ const res = {
   hanonExerciseDescription: { fr: "🎹 Pratiquez les exercices de Hanon au piano", en: "🎹 Practice Hanon exercises on piano" },
   hanonExerciseQuestion: {
     fr: (exercise, key) => `Jouez l'exercice de Hanon #${exercise} en ${key}.`,
-    en: (exercise, key) => `Play Hanon Exercice ${exercise.name} in the key of ${key}.`,
+    en: (exercise, key) => `Play Hanon Exercice #${exercise} in the key of ${key}.`,
   },
   melodyByEarDescription: { fr: "👂 Mélodie à l'oreille", en: "👂 Melody by ear" },
   indice1: { fr: "Révélez la première note", en: "Reveal first note" },
