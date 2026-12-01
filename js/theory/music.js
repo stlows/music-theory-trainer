@@ -740,17 +740,30 @@ function getRoman(degree) {
 8 = G♯/A♭
 9 = A
 */
-const romanChordNotes = {
-  "I": [[-8, -5, 0], [-5, 0, 4], [0, 4, 7]], // C-E-G
-  "ii": [[-7, -3, 2], [-3, 2, 5], [2, 5, 9]], // D-F-A
-  "iii": [[-8, -5, -1], [-5, -1, 4], [-1, 4, 7]], // B-E-G
-  "IV": [[-7, -3, 0], [-3, 0, 5], [0, 5, 9]], // C-F-A
-  "V": [[-5, -1, 2], [-1, 2, 7]], // B-D-G
-  "vi": [[-8, -3, 0], [-3, 0, 4], [0, 4, 9]], // C-E-A
-  "II": [2, 6, 9], // D-F#-A
-  "III": [-1, 5, 8], // B-E-G#
-  "bVII": [-1, 2, 5], // Bb-D-F
-  "V7": [-1, 2, 5, 7] // B-D-G-F
+// Accords en chiffres romains pour la progression à l'oreille.
+// interval : intervalle de la fondamentale depuis la tonique (clé de la table `notes`)
+// suffix : qualité ajoutée au nom de la fondamentale ("m", "7", "dim"...)
+// voicings : renversements possibles, en demi-tons relatifs à la tonique (0 = tonique, voir table ci-dessus)
+// diatonic : fait partie de la gamme majeure
+// Pour ajouter un accord non diatonique, ajouter une entrée ici : il apparaît automatiquement dans les réglages.
+const romanChords = {
+  "I": { interval: "root", suffix: "", diatonic: true, voicings: [[-8, -5, 0], [-5, 0, 4], [0, 4, 7]] }, // C-E-G
+  "ii": { interval: "M2", suffix: "m", diatonic: true, voicings: [[-7, -3, 2], [-3, 2, 5], [2, 5, 9]] }, // D-F-A
+  "iii": { interval: "M3", suffix: "m", diatonic: true, voicings: [[-8, -5, -1], [-5, -1, 4], [-1, 4, 7]] }, // E-G-B
+  "IV": { interval: "P4", suffix: "", diatonic: true, voicings: [[-7, -3, 0], [-3, 0, 5], [0, 5, 9]] }, // F-A-C
+  "V": { interval: "P5", suffix: "", diatonic: true, voicings: [[-5, -1, 2], [-1, 2, 7]] }, // G-B-D
+  "vi": { interval: "M6", suffix: "m", diatonic: true, voicings: [[-8, -3, 0], [-3, 0, 4], [0, 4, 9]] }, // A-C-E
+  "vii°": { interval: "M7", suffix: "dim", diatonic: true, voicings: [[-1, 2, 5], [2, 5, 11]] }, // B-D-F
+  "II": { interval: "M2", suffix: "", diatonic: false, voicings: [[-3, 2, 6], [2, 6, 9]] }, // D-F♯-A
+  "III": { interval: "M3", suffix: "", diatonic: false, voicings: [[-4, -1, 4], [-1, 4, 8]] }, // E-G♯-B
+  "♭VII": { interval: "m7", suffix: "", diatonic: false, voicings: [[-2, 2, 5], [2, 5, 10]] }, // B♭-D-F
+  "V7": { interval: "P5", suffix: "7", diatonic: false, voicings: [[-1, 2, 5, 7], [-5, -1, 2, 5]] }, // G-B-D-F
+}
+
+// Nom de l'accord d'un chiffre romain dans une clé, ex. ("G", "♭VII") -> "F"
+function getRomanChordName(key, roman) {
+  const chord = romanChords[roman]
+  return notes.find((n) => n.root === key)[chord.interval] + chord.suffix
 }
 
 const intervalToMidi = {

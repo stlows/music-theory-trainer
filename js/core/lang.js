@@ -261,6 +261,8 @@ const res = {
   indice2: { fr: "Révélez les notes utilisées", en: "Reveal used notes" },
   indice3: { fr: "Révélez les notes dans l'ordre", en: "Reveal notes in order" },
   whatIsThisMelody: { fr: "Quelles sont les notes de cette mélodie", en: "Find the notes of this melody" },
+  progressionByEarCategory: { fr: "Progression d'accords à l'oreille", en: "Chord progression by ear" },
+  progressionByEarChords: { fr: "Accords possibles (le I est toujours joué en premier)", en: "Possible chords (I is always played first)" },
   melodyTrainingCategory: { fr: "Mélodie à l'oreille", en: "Melody ear training" },
   melodyTrainingScale: { fr: "Gamme utilisée pour la mélodie à l'oreille", en: "Used scale for melody ear training" },
   melodyTrainingNotesCount: { fr: "Nombre de notes dans la mélodie", en: "Notes count in the melody" },

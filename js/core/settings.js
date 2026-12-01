@@ -253,6 +253,7 @@ createOptions(
   true
 )
 createOptions(["practice", ...possibleProgressionChords], "progressionChords", false)
+createOptions(Object.keys(romanChords), "progressionByEarChords", true)
 createOptions(["fr", "en"], "lang", false)
 createOptions(["guitar", "piano"], "instruments", false)
 createOptions(["none", "piano", "staff", "piano_staff", "guitar"], "showNotes", false)

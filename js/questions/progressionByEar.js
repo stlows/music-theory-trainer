@@ -2,11 +2,17 @@ function progressionByEar(seededRandom) {
 
   let key = seededRandom.chooseOne(settings.roots)
   let numberOfChords = 4
-  const chords = seededRandom.chooseManyWithRepetition([1, 2, 3, 5, 6], numberOfChords - 1)
-  chords.unshift(1) // always start with the tonic
+  // Accords choisis dans les réglages (chiffres romains)
+  let pool = settings.progressionByEarChords.filter(roman => romanChords[roman])
+  if (pool.length === 0) {
+    pool = ["I"]
+  }
+
+  const chords = seededRandom.chooseManyWithRepetition(pool, numberOfChords - 1)
+  chords.unshift("I") // on commence toujours par la tonique
   let startMidi = startMidiForKey(key)
 
-  let chordMidis = chords.map(chord => seededRandom.chooseOne(romanChordNotes[getRoman(chord)]).map(interval => interval + startMidi))
+  let chordMidis = chords.map(roman => seededRandom.chooseOne(romanChords[roman].voicings).map(interval => interval + startMidi))
   const chordProgressionTempo = 115
 
   playProgression(chordMidis, chordProgressionTempo)
@@ -19,7 +25,7 @@ function progressionByEar(seededRandom) {
     let chordBox = div("chordBox")
     chordBox.innerText = "?"
     chordBox.addEventListener("click", () => {
-      chordBox.innerText = getRoman(chords[i]) + " (" + t(getChordDegree(key, chords[i])) + ")"
+      chordBox.innerText = chords[i] + " (" + getRomanChordName(key, chords[i]) + ")"
     })
     if (i === 0) {
       chordBox.click()
