@@ -12,7 +12,6 @@ function gamme(seededRandom) {
     tonique: gamme.tonique,
     repeatFirstNote: true,
     extraPianoNodes: fingering ? [p("RH: " + join(fingering.RH)), p("LH: " + join(fingering.LH))] : [],
-    staffOnlyWithPiano: true,
   })
   let questionText = t("gamme")(printNote(gamme.tonique), t(gamme.type.name)) + " ?"
 
