@@ -18,10 +18,10 @@ function chordQualityByEar(seededRandom) {
   questionWrapper.appendChild(replay)
 
   const revealTonic = gameButton(t("revealTonic"), "mt")
-  revealTonic.addEventListener("click", (e) => {
-    e.stopPropagation()
-    revealTonic.innerText = `${t("tonique")} : ${printNote(key)}`
-    revealTonic.disabled = true
+  // Au clic, la tonique s'ajoute au texte de la question et le bouton disparaît
+  revealTonic.addEventListener("click", () => {
+    questionWrapper.querySelector("h4").innerText = `${questionText} (${t("tonique")} : ${printNote(key)})`
+    revealTonic.remove()
   })
   questionWrapper.appendChild(revealTonic)
 
