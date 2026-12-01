@@ -22,7 +22,7 @@ function intervalByEar(seededRandom) {
       el.appendChild(pianoWrapper._svg)
     }
     if (settings.showNotes.includes("staff")) {
-      el.appendChild(simpleNotesStaff(pianoNotes))
+      el.appendChild(simpleNotesStaff(pianoNotes, false, forceOctaveBreaks))
     }
     return el
   }
