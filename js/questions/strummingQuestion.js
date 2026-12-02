@@ -129,9 +129,12 @@ function getSound(chord) {
   if (!sound) {
     let newSound = {
       chord: chord,
-      up: new Audio(`assets/Acoustic/Acoustic-${chord}-Up.mp3`),
-      down: new Audio(`assets/Acoustic/Acoustic-${chord}-Down.mp3`),
+      up: `assets/Acoustic/Acoustic-${chord}-Up.mp3`,
+      down: `assets/Acoustic/Acoustic-${chord}-Down.mp3`,
     };
+    // Décodage anticipé pour que le premier coup soit à temps
+    loadBuffer(newSound.up).catch(() => {});
+    loadBuffer(newSound.down).catch(() => {});
     sounds.push(newSound);
     return newSound;
   }
@@ -165,6 +168,8 @@ function strummingQuestion(seededRandom) {
 
   questionWrapper.addEventListener("click", () => {
     if (status === "pause") {
+      getSound(currentPattern.chord);
+      getSound(nextPattern.chord);
       timeoutId = setInterval(async () => {
         if (activeStroke) {
           activeStroke.classList.remove("active");
@@ -178,27 +183,27 @@ function strummingQuestion(seededRandom) {
         activeTempo.classList.add("active");
 
         if (metronome && currentTempo % 2 === 0) {
-          restartAudio(klack);
+          playSound(klack);
         }
         if (metronome && currentTempo === 0) {
-          restartAudio(pling);
+          playSound(pling);
         }
 
         if (sound) {
           if (settings.plingAtFirstTempo && currentTempo === 0) {
-            restartAudio(pling);
+            playSound(pling);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "d") {
-            restartAudio(getSound(currentPattern.chord).down);
+            playSound(getSound(currentPattern.chord).down);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "u") {
-            restartAudio(getSound(currentPattern.chord).up);
+            playSound(getSound(currentPattern.chord).up);
           }
 
           if (currentPattern.pattern.pattern[currentTempo] === "x") {
-            restartAudio(slap);
+            playSound(slap);
           }
         }
 
@@ -208,6 +213,7 @@ function strummingQuestion(seededRandom) {
         if (repeatTimes >= parseInt(settings.repeats) * 8) {
           currentPattern = { ...nextPattern };
           nextPattern = addPatternToPartition(questionWrapper, seededRandom);
+          getSound(nextPattern.chord);
           repeatTimes = 0;
           currentPartition++;
           partition.style.transform = `translateX(${-337 * currentPartition}px)`;

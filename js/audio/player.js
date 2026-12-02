@@ -1,14 +1,8 @@
-// Effets sonores partagés (strumming, rythme)
-const slap = new Audio("assets/Acoustic/slap.mp3")
-const pling = new Audio("assets/pling.mp3")
-const klack = new Audio("assets/klack.mp3")
-
-// Rejoue un son depuis le début
-function restartAudio(audio) {
-  audio.pause()
-  audio.currentTime = 0
-  audio.play()
-}
+// Effets sonores partagés (strumming, rythme), joués avec playSound (audioEngine.js)
+const slap = "assets/Acoustic/slap.mp3"
+const pling = "assets/pling.mp3"
+const klack = "assets/klack.mp3"
+preloadOnFirstGesture([slap, pling, klack])
 
 // Lit un texte avec la voix fr-CA (voir bootstrap.js)
 function speak(text, onEnd) {
@@ -21,99 +15,76 @@ function speak(text, onEnd) {
   window.speechSynthesis.speak(utterance)
 }
 
-const pianoSamples = {}
-function loadPianoAudios() {
-  for (const [note, src] of Object.entries(instruments.piano)) {
-    pianoSamples[note] = new Audio(src)
+// Intervalle mélodique : la 2e note part exactement à la fin de la 1re
+async function playNotes(bassMidi, interval) {
+  const instrument = settings.instruments
+  const [first, second] = await Promise.all([loadMidi(bassMidi, instrument), loadMidi(bassMidi + interval, instrument)])
+  if (!first || !second) {
+    return
   }
-}
-loadPianoAudios()
-
-function playNotes(bassIndex, interval) {
-  const highNoteIndex = bassIndex + interval
-  const audio1 = new Audio(instruments[settings.instruments][allNotes[bassIndex - 24]])
-  const audio2 = new Audio(instruments[settings.instruments][allNotes[highNoteIndex - 24]])
-  audio1.play()
-  audio1.addEventListener("ended", () => {
-    audio2.play()
-  })
-}
-
-function playPianoNote(note) {
-  const noteFormat = allNotes[note - 21]
-  if (noteFormat) {
-    const audio = pianoSamples[noteFormat].cloneNode()
-    audio.play()
-  }
+  const t0 = getAudioCtx().currentTime
+  playBuffer(first, t0)
+  playBuffer(second, t0 + first.duration)
 }
 
 // playChord([48,55,60,64,67])
-function playChord(notesMidi, delayInMsBeforePlaying = 400) {
-  sleep(delayInMsBeforePlaying).then(() => {
-    for (let i = 0; i < notesMidi.length; i++) {
-      playPianoNote(notesMidi[i])
-    }
-  })
+async function playChord(notesMidi, delayInMsBeforePlaying = 0) {
+  const when = getAudioCtx().currentTime + delayInMsBeforePlaying / 1000
+  const buffers = await loadMidis(notesMidi)
+  return buffers.map((buffer) => playBuffer(buffer, when))
 }
 
 // playProgression([[48,55,60,64,67],[53,60,65,69,72]])
+// Un accord par mesure de 4 temps, planifiés d'avance sur l'horloge audio
+let progressionSources = []
+let progressionRun = 0
 async function playProgression(progression, bpm = 60) {
-  const beatMs = 60000 / bpm * 4
+  const run = ++progressionRun
+  stopSources(progressionSources)
+  progressionSources = []
 
-  for (const chord of progression) {
-    playChord(chord, 0)
-    await sleep(beatMs)
+  const barSec = (60 / bpm) * 4
+  const chordsBuffers = await Promise.all(progression.map((chord) => loadMidis(chord)))
+  if (run !== progressionRun) {
+    return // une autre lecture a été lancée pendant le décodage
   }
+
+  const t0 = getAudioCtx().currentTime + 0.1
+  chordsBuffers.forEach((buffers, i) => {
+    for (const buffer of buffers) {
+      progressionSources.push(playBuffer(buffer, t0 + i * barSec))
+    }
+  })
+  await waitUntil(t0 + progression.length * barSec)
 }
 
+// Mélodie note par note ; chaque note dure beat * tempo, avec un fondu à la fin.
+// checkStop est vérifié juste avant chaque note.
 async function playPianoNotes(notes, bpm = 60, kickBefore = 0, checkStop = () => false) {
-  const beatDuration = 60000 / bpm // ms per beat
-  const fadeTime = beatDuration / 5
-  let currentAudio = null
-  if (kickBefore > 0) {
-    metronomeVolume = 0.25
-    startMetronome()
-    await new Promise((r) => setTimeout(r, (kickBefore + 1) * beatDuration))
-    stopMetronome()
+  const beat = 60 / bpm
+  const fadeTime = beat / 5
+  const buffers = await Promise.all(notes.map((note) => loadMidi(note.midi)))
+  const kick = kickBefore > 0 ? await loadBuffer(kickdrum) : undefined
+
+  let t = getAudioCtx().currentTime
+  if (kick) {
+    for (let k = 0; k <= kickBefore; k++) {
+      playBuffer(kick, t + k * beat, { volume: 0.25 })
+    }
+    t += (kickBefore + 1) * beat
+    await waitUntil(t - 0.05)
   }
+
   for (let i = 0; i < notes.length; i++) {
     if (checkStop()) {
-      break
+      return
     }
-    // Stop & fade out previous note if needed
-    if (currentAudio) {
-      await fadeOutAndStop(currentAudio, fadeTime)
+    const duration = beat * (notes[i].tempo || 1)
+    if (buffers[i]) {
+      playBuffer(buffers[i], t, { fadeOutAt: t + duration, fadeTime })
     }
-
-    // Play the new note
-    const noteFormat = allNotes[notes[i].midi - 21]
-    if (noteFormat) {
-      currentAudio = pianoSamples[noteFormat].cloneNode()
-      currentAudio.volume = 1
-      currentAudio.play()
-    }
-
-    // Wait (beat duration - fadeTime) before starting fade
-    const playTime = Math.max(beatDuration * (notes[i].tempo || 1) - fadeTime, 0)
-    await new Promise((r) => setTimeout(r, playTime))
-
-    // Start fading out while beat still runs
-    if (currentAudio) {
-      await fadeOutAndStop(currentAudio, fadeTime)
-      currentAudio = null
-    }
+    t += duration
+    await waitUntil(t - 0.05)
   }
-}
-
-async function fadeOutAndStop(audio, fadeTime) {
-  const steps = 20
-  const stepTime = fadeTime / steps
-
-  for (let i = 0; i < steps; i++) {
-    audio.volume = 1 - i / steps
-    await new Promise((r) => setTimeout(r, stepTime))
-  }
-
-  audio.pause()
-  audio.currentTime = 0
+  await waitUntil(t)
 }

@@ -29,8 +29,9 @@ A static, dependency-free web app (PWA) for music theory and instrument practice
   - `tts-parser.js`.
 - `audio/`:
   - The sample maps and `instruments.js`.
-  - `player.js`: `playChord`, `playPianoNotes`, `playProgression`, `restartAudio`, `speak` (TTS) and the shared sound effects `klack`/`pling`/`slap`.
-  - `metronome.js` and `midi.js`.
+  - `audioEngine.js`: the single shared `AudioContext` (`getAudioCtx`). Every sound is decoded once into an `AudioBuffer` (`loadBuffer`, `loadMidi`/`loadMidis`) and played or scheduled on the audio clock (`playBuffer(buffer, when, { volume, fadeOutAt })`, `playSound(src)`, `waitUntil`). Don't use `new Audio` for app sounds: anything rhythmic must be scheduled with `when`, not with `sleep`.
+  - `player.js`: `playChord`, `playNotes`, `playPianoNotes`, `playProgression`, `speak` (TTS) and the shared sound effects `klack`/`pling`/`slap` (paths, played with `playSound`).
+  - `metronome.js` (lookahead scheduler on the audio clock) and `midi.js`.
 - `render/`: SVG piano (`piano.js`), guitar fretboard (`guitar.js`) and abcjs staff (`staff.js`).
 - `ui/`:
   - `questionEngine.js`: `question()`, `createQuestion`, `createGuitarQuestion`, the timer, correction and continuous mode.

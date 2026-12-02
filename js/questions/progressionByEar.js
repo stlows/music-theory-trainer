@@ -13,7 +13,7 @@ function progressionByEar(seededRandom) {
   let startMidi = startMidiForKey(key)
 
   let chordMidis = chords.map(roman => seededRandom.chooseOne(romanChords[roman].voicings).map(interval => interval + startMidi))
-  const chordProgressionTempo = 115
+  const chordProgressionTempo = 80
 
   playProgression(chordMidis, chordProgressionTempo)
 

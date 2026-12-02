@@ -126,7 +126,7 @@ let beatPlaying = false
 async function playBeats(notes) {
   for (const staffNote of notes) {
     if (!staffNote.rest) {
-      restartAudio(klack)
+      playSound(klack)
     }
     if (beatPlaying) {
       await sleep((60000 / metronomeTempo) * staffNote.duration * 4)
