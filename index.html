@@ -22,24 +22,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/style.css?v=1796224774161" />
-  <link rel="stylesheet" href="assets/guitar.css?v=1796224774161" />
-  <link rel="stylesheet" href="assets/stats.css?v=1796224774161" />
-  <link rel="stylesheet" href="assets/notifications.css?v=1796224774161" />
-  <link rel="stylesheet" href="assets/practiceTimers.css?v=1796224774161" />
+  <link rel="stylesheet" href="assets/style.css?v=1796228240365" />
+  <link rel="stylesheet" href="assets/guitar.css?v=1796228240365" />
+  <link rel="stylesheet" href="assets/stats.css?v=1796228240365" />
+  <link rel="stylesheet" href="assets/notifications.css?v=1796228240365" />
+  <link rel="stylesheet" href="assets/practiceTimers.css?v=1796228240365" />
   <link rel="manifest" href="manifest.json" />
 </head>
 
 <body>
   <div id="settings" class="modal">
     <div class="container">
-      <div class="flex align-center space-between mb">
+      <div id="settingsHeader" class="flex align-center space-between mb">
         <div class="settingToggle pointer" onclick="toggleSettings()">← <span data-t="retour"></span></div>
       </div>
 
-      <details>
+      <div id="settingsBody">
+      <details data-section="presets">
         <summary data-t="presets"></summary>
-        <div class="">
+        <div>
           <h5 data-t="system"></h5>
           <ul style="list-style-type: none;">
             <li><a href="#" onclick="presetSetting(settingsPresets.piano.beginner)"><span data-t="piano"></span> <span
@@ -69,7 +70,7 @@
         </div>
       </details>
 
-      <div class="mb">
+      <div class="mb" data-section="questions">
         <h4><span data-t="questionsAsked"></span>:</h4>
         <div style="text-align: right">
           <a class="select" href="#" onclick="selectAllSetting(event, 'questions')" data-t="selectAll"></a> |
@@ -77,7 +78,7 @@
         </div>
         <div class="settingBtns fullWidth" id="questionsSettings"></div>
       </div>
-      <div class="mb">
+      <div class="mb" data-section="content">
         <h4><span data-t="chordsAsked"></span>:</h4>
         <div style="text-align: right">
           <a href="#" onclick="selectAllSetting(event, 'accords')" data-t="selectAll"></a> |
@@ -85,7 +86,7 @@
         </div>
         <div class="settingBtns" id="accordsSettings"></div>
       </div>
-      <div class="mb">
+      <div class="mb" data-section="content">
         <h4><span data-t="scalesAsked"></span>:</h4>
         <div style="text-align: right">
           <a href="#" onclick="selectAllSetting(event, 'gammes')" data-t="selectAll"></a> |
@@ -93,7 +94,7 @@
         </div>
         <div class="settingBtns" id="gammesSettings"></div>
       </div>
-      <div class="mb">
+      <div class="mb" data-section="content">
         <h4><span data-t="rootsAsked"></span>:</h4>
         <div style="text-align: right">
           <a href="#" onclick="selectAllSetting(event, 'roots')" data-t="selectAll"></a> |
@@ -108,38 +109,38 @@
         <div class="settingBtns" id="notation"></div>
       </div> -->
 
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="showNotes"></span>:</h4>
         <div class="settingBtns" id="showNotes"></div>
       </div>
 
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="audioLatency"></span>:</h4>
         <div class="settingBtns" id="audioLatency"></div>
         <p class="mb-small" style="font-style: italic"><span data-t="audioLatencyExplanation"></span></p>
       </div>
 
 
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="continuousQuestions"></span>:</h4>
         <div class="settingBtns" id="continuousQuestions"></div>
       </div>
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="ttsQuestion"></span>:</h4>
         <div class="settingBtns" id="ttsQuestion"></div>
       </div>
 
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="afficherCorrection"></span>:</h4>
         <div class="settingBtns" id="afficherCorrection"></div>
       </div>
 
-      <div class="mb">
+      <div class="mb" data-section="content">
         <h4><span data-t="maximalFret"></span>:</h4>
         <div class="settingBtns" id="frets"></div>
       </div>
 
-      <details>
+      <details data-section="timer">
         <summary data-t="timedQuestionCategory"></summary>
         <div class="mb">
           <h4><span>Timer</span>:</h4>
@@ -150,7 +151,7 @@
           <div class="settingBtns" id="autoBad"></div>
         </div>
       </details>
-      <details>
+      <details data-section="reading">
         <summary data-t="readingQuestionsCategory"></summary>
         <div class="mb">
           <h4><span data-t="continuousReading"></span>:</h4>
@@ -174,7 +175,7 @@
           <div class="settingBtns" id="timeSignatures"></div>
         </div> -->
       </details>
-      <details>
+      <details data-section="melody">
         <summary data-t="melodyTrainingCategory"></summary>
         <div class="mb">
           <h4><span data-t="instrument"></span>:</h4>
@@ -200,7 +201,7 @@
           <div class="settingBtns" id="melodyAccidentals"></div>
         </div>
       </details>
-      <details>
+      <details data-section="progressionByEar">
         <summary data-t="progressionByEarCategory"></summary>
         <div class="mb">
           <h4><span data-t="progressionByEarChords"></span>:</h4>
@@ -211,7 +212,7 @@
           <div class="settingBtns" id="progressionByEarChords"></div>
         </div>
       </details>
-      <details>
+      <details data-section="rythm">
         <summary data-t="rythmCategory"></summary>
         <div class="mb">
           <h4><span>Tempo</span>:</h4>
@@ -228,7 +229,7 @@
         </div>
       </details>
 
-      <details>
+      <details data-section="pianoRythm">
         <summary data-t="pianoRythmCategory"></summary>
         <div class="mb">
           <h4><span data-t="possibleBeat"></span>:</h4>
@@ -240,21 +241,25 @@
         </div>
       </details>
 
-      <details>
+      <details data-section="practiceTimers">
         <summary data-t="practiceTimerCategory"></summary>
         <div class="mb">
           <div id="practiceTimers"></div>
         </div>
       </details>
 
-      <div class="mb">
+      <div class="mb" data-section="display">
         <h4><span data-t="desactiverEncouragements"></span>:</h4>
         <div class="settingBtns" id="desactiverEncouragements"></div>
       </div>
 
-      <a href="#" onclick="resetDefaultSettings()"><span data-t="resetDefaultSettings"></span></a>
+      </div>
 
-      <p class="caption text-right">version:[2026-12-02 10 h 19 min 34 s]</p>
+      <div id="settingsFooter">
+        <a href="#" onclick="resetDefaultSettings()"><span data-t="resetDefaultSettings"></span></a>
+
+        <p class="caption text-right">version:[2026-12-02 11 h 17 min 20 s]</p>
+      </div>
     </div>
   </div>
 
@@ -395,59 +400,60 @@
   <div id="timerWrapper">
     <div id="timer"></div>
   </div>
-  <script src="js/core/constants.js?v=1796224774161"></script>
-  <script src="vendor/abc.js?v=1796224774161"></script>
-  <script src="js/core/notifications.js?v=1796224774161"></script>
-  <script src="js/core/rng.js?v=1796224774161"></script>
-  <script src="js/core/lang.js?v=1796224774161"></script>
-  <script src="js/core/utils.js?v=1796224774161"></script>
-  <script src="js/core/dom.js?v=1796224774161"></script>
-  <script src="js/theory/tts-parser.js?v=1796224774161"></script>
-  <script src="js/theory/music.js?v=1796224774161"></script>
-  <script src="js/theory/keys.js?v=1796224774161"></script>
-  <script src="js/audio/acoustic_guitar_sounds.js?v=1796224774161"></script>
-  <script src="js/audio/grand_piano_sounds.js?v=1796224774161"></script>
-  <script src="js/audio/instruments.js?v=1796224774161"></script>
-  <script src="js/audio/audioEngine.js?v=1796224774161"></script>
-  <script src="js/audio/player.js?v=1796224774161"></script>
-  <script src="js/audio/metronome.js?v=1796224774161"></script>
-  <script src="js/render/guitar.js?v=1796224774161"></script>
-  <script src="js/render/piano.js?v=1796224774161"></script>
-  <script src="js/render/staff.js?v=1796224774161"></script>
-  <script src="js/ui/questionEngine.js?v=1796224774161"></script>
-  <script src="js/ui/answerVisuals.js?v=1796224774161"></script>
-  <script src="js/ui/buttons.js?v=1796224774161"></script>
-  <script src="js/questions/chord.js?v=1796224774161"></script>
-  <script src="js/questions/chordChange.js?v=1796224774161"></script>
-  <script src="js/questions/chordQualityByEar.js?v=1796224774161"></script>
-  <script src="js/questions/chordSimilarities.js?v=1796224774161"></script>
-  <script src="js/questions/chordsInKey.js?v=1796224774161"></script>
-  <script src="js/questions/chordsInProgression.js?v=1796224774161"></script>
-  <script src="js/questions/gamme.js?v=1796224774161"></script>
-  <script src="js/questions/hanonExercise.js?v=1796224774161"></script>
-  <script src="js/questions/intervalByEar.js?v=1796224774161"></script>
-  <script src="js/questions/intervalle.js?v=1796224774161"></script>
-  <script src="js/questions/melodyByEar.js?v=1796224774161"></script>
-  <script src="js/questions/noteSurManche.js?v=1796224774161"></script>
-  <script src="js/questions/nthNoteInKey.js?v=1796224774161"></script>
-  <script src="js/questions/pianoRythm.js?v=1796224774161"></script>
-  <script src="js/questions/pratiquezLecturePiano.js?v=1796224774161"></script>
-  <script src="js/questions/progressionByEar.js?v=1796224774161"></script>
-  <script src="js/questions/quelleNoteSurManche.js?v=1796224774161"></script>
-  <script src="js/questions/relativeKey.js?v=1796224774161"></script>
-  <script src="js/questions/strummingQuestion.js?v=1796224774161"></script>
-  <script src="js/questions/transposition.js?v=1796224774161"></script>
-  <script src="js/ui/documentation.js?v=1796224774161"></script>
-  <script src="js/core/settings_presets.js?v=1796224774161"></script>
-  <script src="js/core/settings.js?v=1796224774161"></script>
-  <script src="js/core/stats.js?v=1796224774161"></script>
-  <script src="js/core/history.js?v=1796224774161"></script>
-  <script src="js/ui/practiceTimers.js?v=1796224774161"></script>
-  <script src="js/ui/encourageMe.js?v=1796224774161"></script>
-  <script src="js/ui/reviews.js?v=1796224774161"></script>
-  <script src="js/audio/midi.js?v=1796224774161"></script>
-  <script src="js/dev/tests.js?v=1796224774161"></script>
-  <script src="js/bootstrap.js?v=1796224774161"></script>
+  <script src="js/core/constants.js?v=1796228240365"></script>
+  <script src="vendor/abc.js?v=1796228240365"></script>
+  <script src="js/core/notifications.js?v=1796228240365"></script>
+  <script src="js/core/rng.js?v=1796228240365"></script>
+  <script src="js/core/lang.js?v=1796228240365"></script>
+  <script src="js/core/utils.js?v=1796228240365"></script>
+  <script src="js/core/dom.js?v=1796228240365"></script>
+  <script src="js/theory/tts-parser.js?v=1796228240365"></script>
+  <script src="js/theory/music.js?v=1796228240365"></script>
+  <script src="js/theory/keys.js?v=1796228240365"></script>
+  <script src="js/audio/acoustic_guitar_sounds.js?v=1796228240365"></script>
+  <script src="js/audio/grand_piano_sounds.js?v=1796228240365"></script>
+  <script src="js/audio/instruments.js?v=1796228240365"></script>
+  <script src="js/audio/audioEngine.js?v=1796228240365"></script>
+  <script src="js/audio/player.js?v=1796228240365"></script>
+  <script src="js/audio/metronome.js?v=1796228240365"></script>
+  <script src="js/render/guitar.js?v=1796228240365"></script>
+  <script src="js/render/piano.js?v=1796228240365"></script>
+  <script src="js/render/staff.js?v=1796228240365"></script>
+  <script src="js/ui/questionEngine.js?v=1796228240365"></script>
+  <script src="js/ui/answerVisuals.js?v=1796228240365"></script>
+  <script src="js/ui/buttons.js?v=1796228240365"></script>
+  <script src="js/questions/chord.js?v=1796228240365"></script>
+  <script src="js/questions/chordChange.js?v=1796228240365"></script>
+  <script src="js/questions/chordQualityByEar.js?v=1796228240365"></script>
+  <script src="js/questions/chordSimilarities.js?v=1796228240365"></script>
+  <script src="js/questions/chordsInKey.js?v=1796228240365"></script>
+  <script src="js/questions/chordsInProgression.js?v=1796228240365"></script>
+  <script src="js/questions/gamme.js?v=1796228240365"></script>
+  <script src="js/questions/hanonExercise.js?v=1796228240365"></script>
+  <script src="js/questions/intervalByEar.js?v=1796228240365"></script>
+  <script src="js/questions/intervalle.js?v=1796228240365"></script>
+  <script src="js/questions/melodyByEar.js?v=1796228240365"></script>
+  <script src="js/questions/noteSurManche.js?v=1796228240365"></script>
+  <script src="js/questions/nthNoteInKey.js?v=1796228240365"></script>
+  <script src="js/questions/pianoRythm.js?v=1796228240365"></script>
+  <script src="js/questions/pratiquezLecturePiano.js?v=1796228240365"></script>
+  <script src="js/questions/progressionByEar.js?v=1796228240365"></script>
+  <script src="js/questions/quelleNoteSurManche.js?v=1796228240365"></script>
+  <script src="js/questions/relativeKey.js?v=1796228240365"></script>
+  <script src="js/questions/strummingQuestion.js?v=1796228240365"></script>
+  <script src="js/questions/transposition.js?v=1796228240365"></script>
+  <script src="js/ui/documentation.js?v=1796228240365"></script>
+  <script src="js/core/settings_presets.js?v=1796228240365"></script>
+  <script src="js/core/settings.js?v=1796228240365"></script>
+  <script src="js/ui/settingsTabs.js?v=1796228240365"></script>
+  <script src="js/core/stats.js?v=1796228240365"></script>
+  <script src="js/core/history.js?v=1796228240365"></script>
+  <script src="js/ui/practiceTimers.js?v=1796228240365"></script>
+  <script src="js/ui/encourageMe.js?v=1796228240365"></script>
+  <script src="js/ui/reviews.js?v=1796228240365"></script>
+  <script src="js/audio/midi.js?v=1796228240365"></script>
+  <script src="js/dev/tests.js?v=1796228240365"></script>
+  <script src="js/bootstrap.js?v=1796228240365"></script>
   <script>
     trad();
   </script>

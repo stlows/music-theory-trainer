@@ -1,3 +1,4 @@
+renderSettingsTabs()
 printAllStrumming();
 checkSettingsInUrl()
 checkQuestionInUrl()

@@ -597,3 +597,91 @@ input {
     width: 100%;
   }
 }
+
+/* ---------- Réglages en onglets (ui/settingsTabs.js) ---------- */
+#settings .settingsTabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0.5em 0;
+  margin-bottom: 1em;
+  background: var(--modal-background-color);
+}
+
+/* Barre de défilement fine (barre horizontale sur mobile) */
+#settings .settingsTabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--settingBtns-background-color) transparent;
+  overscroll-behavior-x: contain;
+}
+
+#settings .settingsTabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+#settings .settingsTabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#settings .settingsTabs::-webkit-scrollbar-thumb {
+  background: var(--settingBtns-background-color);
+  border-radius: 2px;
+}
+
+#settings .settingsTabs::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+.settingsTab {
+  flex-shrink: 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5em 0.8em;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settingsTab:hover {
+  background: var(--settingToggle-hover-background);
+}
+
+.settingsTab.active {
+  background: var(--settingBtn-active-background-color);
+  color: var(--settingBtn-active-color);
+  font-weight: bold;
+}
+
+.settingsPanel {
+  display: none;
+}
+
+.settingsPanel.active {
+  display: block;
+}
+
+@media screen and (min-width: 900px) {
+  #settings .container {
+    max-width: 1000px;
+  }
+
+  #settings #settingsBody {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 2em;
+    align-items: start;
+  }
+
+  #settings .settingsTabs {
+    top: 0;
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid var(--details-border);
+    padding-right: 1em;
+  }
+}

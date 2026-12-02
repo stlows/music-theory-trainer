@@ -257,7 +257,7 @@ createOptions(["practice", ...possibleProgressionChords], "progressionChords", f
 createOptions(Object.keys(romanChords), "progressionByEarChords", true)
 createOptions(["fr", "en"], "lang", false)
 createOptions(["guitar", "piano"], "instruments", false)
-createOptions(["0", "100", "150", "200", "250", "300", "400"], "audioLatency", false)
+createOptions([0, 100, 150, 200, 250, 300, 400], "audioLatency", false)
 createOptions(["none", "piano", "staff", "piano_staff", "guitar"], "showNotes", false)
 createOptions(["non", "sameClef", "differentClef"], "continuousReading", false)
 //createOptions(["4/4", "2/4","3/4","6/4"], "timeSignatures", true)

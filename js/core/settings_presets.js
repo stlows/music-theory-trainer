@@ -55,7 +55,7 @@ const settingsPresets = {
       timerInSeconds: 0,
       autoSelectBadAfterTimer: "true",
       instruments: "piano",
-      audioLatency: "0", // ms, compensation des écouteurs Bluetooth pour les indicateurs visuels
+      audioLatency: 0, // setOption convertit les valeurs numériques en Number ; ms, compensation des écouteurs Bluetooth pour les indicateurs visuels
       showNotes: "piano_staff",
       continuousReading: "non",
       octavesDifficulty: "medium",

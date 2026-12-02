@@ -38,6 +38,7 @@ A static, dependency-free web app (PWA) for music theory and instrument practice
   - `answerVisuals.js`: `appendNoteVisuals` (guitar/piano/staff based on `settings.showNotes`).
   - `buttons.js`: `gameButton`, `replayButton`, `soundToggle`.
   - `documentation.js`: the "Doc" panels.
+  - `settingsTabs.js`: turns the settings modal into tabs (called from `bootstrap.js`). Each direct child of `#settingsBody` in `index.html` needs a `data-section` (a block or a `<details>`); its label key is in `settingsSectionLabels`. A new setting goes in an existing section or gets a new `data-section` plus a label.
   - The practice timers, encouragement and review prompts.
 - `questions/`: **one file per question, named after its function** (e.g. `questions/chord.js` defines `chord`). Helpers used by only one question live in its file: the dictée engine is in `melodyByEar.js`, and the MIDI note checking (`handleMIDIMessage` → `checkNote`) is in `pratiquezLecturePiano.js`.
 - `dev/tests.js`: console test helpers.

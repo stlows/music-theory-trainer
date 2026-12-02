@@ -183,6 +183,8 @@ const res = {
   intervalByEarDescription: { fr: "👂 Pratiquez vos intervalles à l'oreille", en: "👂 Interval ear training" },
   instrument: { fr: "Instrument (Pratique à l'oreille)", en: "Instrument (Ear training)" },
   audioLatency: { fr: "Délai audio (ms)", en: "Audio delay (ms)" },
+  contentCategory: { fr: "Contenu musical", en: "Musical content" },
+  displayCategory: { fr: "Affichage et comportement", en: "Display and behavior" },
   audioLatencyExplanation: {
     fr: "Retarde les indicateurs visuels (accord en cours, métronome) pour qu'ils suivent le son. Augmentez-le avec des écouteurs Bluetooth.",
     en: "Delays visual indicators (current chord, metronome) so they follow the sound. Increase it with Bluetooth headphones.",
