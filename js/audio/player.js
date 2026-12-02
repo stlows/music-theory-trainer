@@ -35,13 +35,17 @@ async function playChord(notesMidi, delayInMsBeforePlaying = 0) {
 }
 
 // playProgression([[48,55,60,64,67],[53,60,65,69,72]])
-// Un accord par mesure de 4 temps, planifiés d'avance sur l'horloge audio
+// Un accord par mesure de 4 temps, planifiés d'avance sur l'horloge audio.
+// onChord(i, barSec) est appelé au début de chaque accord, onEnd à la fin.
 let progressionSources = []
+let progressionTimers = []
 let progressionRun = 0
-async function playProgression(progression, bpm = 60) {
+async function playProgression(progression, bpm = 60, { onChord, onEnd } = {}) {
   const run = ++progressionRun
   stopSources(progressionSources)
   progressionSources = []
+  progressionTimers.forEach(clearTimeout)
+  progressionTimers = []
 
   const barSec = (60 / bpm) * 4
   const chordsBuffers = await Promise.all(progression.map((chord) => loadMidis(chord)))
@@ -54,7 +58,13 @@ async function playProgression(progression, bpm = 60) {
     for (const buffer of buffers) {
       progressionSources.push(playBuffer(buffer, t0 + i * barSec))
     }
+    if (onChord) {
+      progressionTimers.push(atAudioTime(t0 + i * barSec, () => onChord(i, barSec)))
+    }
   })
+  if (onEnd) {
+    progressionTimers.push(atAudioTime(t0 + progression.length * barSec, onEnd))
+  }
   await waitUntil(t0 + progression.length * barSec)
 }
 

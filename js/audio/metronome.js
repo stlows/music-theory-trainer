@@ -51,11 +51,11 @@ async function startMetronome(callbackEachBeat = undefined) {
       playBuffer(kick, nextBeatTime, { volume: metronomeVolume })
       if (callbackEachBeat) {
         const beatToShow = beat
-        setTimeout(() => {
+        atAudioTime(nextBeatTime, () => {
           if (run === metronomeRun) {
             callbackEachBeat(beatToShow)
           }
-        }, Math.max(0, (nextBeatTime - ctx.currentTime) * 1000))
+        })
       }
       beat = (beat + 1) % 4
       nextBeatTime += 60 / metronomeTempo

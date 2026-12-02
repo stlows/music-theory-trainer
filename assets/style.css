@@ -574,4 +574,26 @@ input {
   text-align: center;
   font-weight: bold;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.chordBox::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--accent-color);
+}
+.chordBox.playing::after {
+  animation: chordProgress var(--chord-duration, 2s) linear forwards;
+}
+@keyframes chordProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }

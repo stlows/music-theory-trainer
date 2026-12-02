@@ -70,7 +70,34 @@ function stopSources(sources) {
 
 // Attend que l'horloge audio atteigne `time` (en secondes)
 function waitUntil(time) {
-  return sleep(Math.max(0, (time - getAudioCtx().currentTime) * 1000))
+  return sleep(msUntilAudioTime(time))
+}
+
+// Appelle fn quand le son planifié à `time` sort réellement des haut-parleurs
+// (pour synchroniser un visuel) ; retourne l'id du timer
+function atAudioTime(time, fn) {
+  return setTimeout(fn, msUntilAudible(time))
+}
+
+// Comme msUntilAudioTime, mais en ajoutant la latence de sortie (carte son, Bluetooth...) :
+// currentTime est l'heure de planification, pas celle où on entend le son.
+// Le navigateur ne connaît pas la latence du Bluetooth : settings.audioLatency (ms) la compense.
+function msUntilAudible(time) {
+  const ctx = getAudioCtx()
+  const userLatencyMs = parseFloat(settings.audioLatency) || 0
+  if (ctx.getOutputTimestamp) {
+    // contextTime = ce qui sort des haut-parleurs à performanceTime
+    const { contextTime, performanceTime } = ctx.getOutputTimestamp()
+    if (performanceTime > 0) {
+      return Math.max(0, performanceTime + (time - contextTime) * 1000 - performance.now() + userLatencyMs)
+    }
+  }
+  const latency = (ctx.outputLatency || 0) + (ctx.baseLatency || 0)
+  return Math.max(0, (time - ctx.currentTime + latency) * 1000 + userLatencyMs)
+}
+
+function msUntilAudioTime(time) {
+  return Math.max(0, (time - getAudioCtx().currentTime) * 1000)
 }
 
 // Sample d'une note MIDI (allNotes commence à A0 = MIDI 21)

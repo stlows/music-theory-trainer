@@ -209,8 +209,9 @@ function resetDefaultSettings() {
 }
 
 function presetSetting(newSettings) {
-  let lang = settings.lang
-  localStorage.setItem("settings", JSON.stringify({ ...newSettings, lang }))
+  // La langue et le délai audio dépendent de l'utilisateur et de son matériel, pas du preset
+  let { lang, audioLatency } = settings
+  localStorage.setItem("settings", JSON.stringify({ ...newSettings, lang, audioLatency }))
   location.reload()
 }
 
@@ -256,6 +257,7 @@ createOptions(["practice", ...possibleProgressionChords], "progressionChords", f
 createOptions(Object.keys(romanChords), "progressionByEarChords", true)
 createOptions(["fr", "en"], "lang", false)
 createOptions(["guitar", "piano"], "instruments", false)
+createOptions(["0", "100", "150", "200", "250", "300", "400"], "audioLatency", false)
 createOptions(["none", "piano", "staff", "piano_staff", "guitar"], "showNotes", false)
 createOptions(["non", "sameClef", "differentClef"], "continuousReading", false)
 //createOptions(["4/4", "2/4","3/4","6/4"], "timeSignatures", true)
