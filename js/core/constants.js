@@ -12,7 +12,7 @@ const possibleQuestions = [
   { func: "quelleNoteSurManche", t: "whatIsThisNote" },
   { func: "noteSurManche", t: "findSome" },
   { func: "strummingQuestion", t: "strummingQuestion" },
-  { func: "intervalByEar", t: "intervalByEar" },
+  { func: "intervalByEar", t: "intervalByEar", continuous: true },
   { func: "melodyByEar", t: "melodyByEar" },
   { func: "progressionByEar", t: "progressionByEar" },
   { func: "chordQualityByEar", t: "chordQualityByEar", continuous: true },

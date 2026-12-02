@@ -62,7 +62,7 @@ A static, dependency-free web app (PWA) for music theory and instrument practice
 - Note spelling uses the Unicode `♯`/`♭`, not `#`/`b`.
 
 **Settings** (`js/core/settings.js`, `js/core/settings_presets.js`):
-- `settings` is a mutable global persisted to `localStorage["settings"]`. `loadSettings()` back-fills keys that are missing or have the wrong type from the default preset (`settingsPresets.piano.intermediate`). A new setting therefore has to be added to the presets.
+- `settings` is a mutable global persisted to `localStorage["settings"]`. `loadSettings()` back-fills keys that are missing or have the wrong type from the default preset (`settingsPresets.default`). A new setting therefore has to be added there; the goal presets in `settingsPresets.goals` spread it.
 - Boolean-like settings are stored as the **strings** `"true"`/`"false"` (built with `createOuiNonOptions`), so compare them with `== "true"`.
 - Applying a preset writes it to localStorage and calls `location.reload()`.
 - Settings can be shared in the URL as `?settings=<base64>` through `encodeSettings`/`decodeSettings`, which escape `♯`/`♭`. `bootstrap.js` imports them on load.

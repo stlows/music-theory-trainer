@@ -1,4 +1,4 @@
-let defaultSettings = { ...settingsPresets.piano.intermediate }
+let defaultSettings = { ...settingsPresets.default }
 
 let settings = { ...defaultSettings }
 

@@ -685,3 +685,16 @@ input {
     padding-right: 1em;
   }
 }
+
+/* Presets par objectif : nom + description sur deux lignes */
+.goalPresets {
+  list-style-type: none;
+}
+
+.goalPresets li {
+  margin-bottom: 0.5em;
+}
+
+.goalPresets .caption {
+  display: block;
+}

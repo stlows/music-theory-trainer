@@ -185,6 +185,42 @@ const res = {
   audioLatency: { fr: "Délai audio (ms)", en: "Audio delay (ms)" },
   contentCategory: { fr: "Contenu musical", en: "Musical content" },
   displayCategory: { fr: "Affichage et comportement", en: "Display and behavior" },
+  presetsByGoal: { fr: "Par objectif", en: "By goal" },
+  presetEarHandsfree: { fr: "Oreille hands-free", en: "Ear training, hands-free" },
+  presetEarHandsfreeDescription: {
+    fr: "Intervalles et qualité d'accords, question et réponse à voix haute, enchaînées automatiquement",
+    en: "Intervals and chord quality, question and answer read aloud, chained automatically",
+  },
+  presetEarNoPiano: { fr: "Oreille sans piano", en: "Ear training, no piano" },
+  presetEarNoPianoDescription: {
+    fr: "Intervalles, qualités d'accords et progressions à reconnaître",
+    en: "Intervals, chord qualities and progressions to recognize",
+  },
+  presetEarWithPiano: { fr: "Oreille avec piano", en: "Ear training with piano" },
+  presetEarWithPianoDescription: {
+    fr: "Intervalles, mélodies et progressions à retrouver au clavier",
+    en: "Intervals, melodies and progressions to find on the keyboard",
+  },
+  presetPianoFluency: { fr: "Fluidité piano", en: "Piano fluency" },
+  presetPianoFluencyDescription: {
+    fr: "Lecture à vue, rythme, Hanon et renversements d'accords",
+    en: "Sight-reading, rhythm, Hanon and chord inversions",
+  },
+  presetPianoScales: { fr: "Gammes piano", en: "Piano scales" },
+  presetPianoScalesDescription: {
+    fr: "Gammes majeures et mineures dans toutes les clés, avec les accords et degrés de la clé",
+    en: "Major and minor scales in every key, with the chords and degrees of the key",
+  },
+  presetTheory: { fr: "Théorie", en: "Theory" },
+  presetTheoryDescription: {
+    fr: "Intervalles, gammes, accords, clés relatives, progressions et transposition",
+    en: "Intervals, scales, chords, relative keys, progressions and transposition",
+  },
+  presetTheoryHandsfree: { fr: "Théorie hands-free", en: "Theory, hands-free" },
+  presetTheoryHandsfreeDescription: {
+    fr: "Intervalles, degrés et clés relatives, question et réponse à voix haute, enchaînées automatiquement",
+    en: "Intervals, degrees and relative keys, question and answer read aloud, chained automatically",
+  },
   audioLatencyExplanation: {
     fr: "Retarde les indicateurs visuels (accord en cours, métronome) pour qu'ils suivent le son. Augmentez-le avec des écouteurs Bluetooth.",
     en: "Delays visual indicators (current chord, metronome) so they follow the sound. Increase it with Bluetooth headphones.",

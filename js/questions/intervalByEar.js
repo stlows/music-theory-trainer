@@ -1,3 +1,6 @@
+// Nom de l'intervalle (clé de traduction) selon le nombre de demi-tons
+const semitoneIntervalNames = ["root", "m2", "M2", "m3", "M3", "P4", "A4", "P5", "m6", "M6", "m7", "M7", "P8"]
+
 function intervalByEar(seededRandom) {
   const startMidi = 48
   const endMidi = 72
@@ -29,9 +32,24 @@ function intervalByEar(seededRandom) {
 
   let indice1Div = indiceNode([midiToDisplayNote(bassIndex)], [bassIndex])
   let indice2Div = indiceNode(
-    [midiToDisplayNote(bassIndex) + " - " + midiToDisplayNote(bassIndex + interval), interval],
+    [midiToDisplayNote(bassIndex) + " - " + midiToDisplayNote(bassIndex + interval)],
     [bassIndex, bassIndex + interval]
   )
+
+  const intervalName = t(semitoneIntervalNames[interval])
+
+  // Mode continu (hands-free) : la réponse attend le minuteur, puis est lue à voix haute.
+  // Sinon, elle s'ouvre tout de suite et on dévoile les indices au clic.
+  const continuousMode = settings.continuousQuestions == "true" && settings.timerInSeconds > 0
+  if (continuousMode) {
+    const answerNode = div()
+    answerNode.appendChild(p(intervalName))
+    answerNode.appendChild(indice2Div)
+    answerNode.appendChild(replayButton(() => playNotes(bassIndex, interval)))
+    playNotes(bassIndex, interval)
+    createQuestion({ questionText, answerNode, answerTts: intervalName })
+    return { questionText, key: "NA" }
+  }
 
   let answerNode = div()
   answerNode.appendChild(replayButton(() => playNotes(bassIndex, interval)))
