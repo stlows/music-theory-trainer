@@ -721,11 +721,8 @@ function getRoman(degree) {
 }
 
 /*
--8 = E
--7 = F
--6 = F♯
 -5 = G
--4 = A♭
+-4 = G♯/A♭
 -3 = A
 -2 = B♭
 -1 = B
@@ -747,12 +744,12 @@ function getRoman(degree) {
 // diatonic : fait partie de la gamme majeure
 // Pour ajouter un accord non diatonique, ajouter une entrée ici : il apparaît automatiquement dans les réglages.
 const romanChords = {
-  "I": { interval: "root", suffix: "", diatonic: true, voicings: [[-8, -5, 0], [-5, 0, 4], [0, 4, 7]] }, // C-E-G
-  "ii": { interval: "M2", suffix: "m", diatonic: true, voicings: [[-7, -3, 2], [-3, 2, 5], [2, 5, 9]] }, // D-F-A
-  "iii": { interval: "M3", suffix: "m", diatonic: true, voicings: [[-8, -5, -1], [-5, -1, 4], [-1, 4, 7]] }, // E-G-B
-  "IV": { interval: "P4", suffix: "", diatonic: true, voicings: [[-7, -3, 0], [-3, 0, 5], [0, 5, 9]] }, // F-A-C
+  "I": { interval: "root", suffix: "", diatonic: true, voicings: [[-5, 0, 4], [0, 4, 7]] }, // C-E-G
+  "ii": { interval: "M2", suffix: "m", diatonic: true, voicings: [[-3, 2, 5], [2, 5, 9]] }, // D-F-A
+  "iii": { interval: "M3", suffix: "m", diatonic: true, voicings: [[-5, -1, 4], [-1, 4, 7]] }, // E-G-B
+  "IV": { interval: "P4", suffix: "", diatonic: true, voicings: [[-3, 0, 5], [0, 5, 9]] }, // F-A-C
   "V": { interval: "P5", suffix: "", diatonic: true, voicings: [[-5, -1, 2], [-1, 2, 7]] }, // G-B-D
-  "vi": { interval: "M6", suffix: "m", diatonic: true, voicings: [[-8, -3, 0], [-3, 0, 4], [0, 4, 9]] }, // A-C-E
+  "vi": { interval: "M6", suffix: "m", diatonic: true, voicings: [[-3, 0, 4], [0, 4, 9]] }, // A-C-E
   "vii°": { interval: "M7", suffix: "dim", diatonic: true, voicings: [[-1, 2, 5], [2, 5, 11]] }, // B-D-F
   "II": { interval: "M2", suffix: "", diatonic: false, voicings: [[-3, 2, 6], [2, 6, 9]] }, // D-F♯-A
   "III": { interval: "M3", suffix: "", diatonic: false, voicings: [[-4, -1, 4], [-1, 4, 8]] }, // E-G♯-B
