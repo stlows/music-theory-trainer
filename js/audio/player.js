@@ -34,45 +34,42 @@ async function playChord(notesMidi, delayInMsBeforePlaying = 0) {
   return buffers.map((buffer) => playBuffer(buffer, when))
 }
 
-// Joue un accord `times` fois de suite, chaque répétition débutant à la fin de la précédente.
-// onEnd est appelé quand la dernière a fini de sonner, sauf si la lecture a été arrêtée.
-let stopRepeatedChord = () => {}
-async function playRepeatedChord(notesMidi, times, onEnd) {
-  stopRepeatedChord()
+// Joue `times` fois une suite de notes ou d'accords, chaque son débutant à la fin du précédent.
+// steps : [[48, 52, 55]] pour un accord, [[48], [55]] pour un intervalle mélodique.
+// onEnd est appelé quand le dernier son est terminé, sauf si la lecture a été arrêtée.
+// Retourne une fonction qui arrête cette lecture.
+let stopRepeated = () => {}
+function playRepeated(steps, times, onEnd, instrument = "piano") {
+  stopRepeated()
   let stopped = false
   let sources = []
   let endTimer
-  const stop = () => {
+  stopRepeated = () => {
     stopped = true
     clearTimeout(endTimer)
     stopSources(sources)
   }
-  stopRepeatedChord = stop
 
-  const finish = () => {
-    // Lecture terminée : il n'y a plus rien à arrêter
-    if (stopRepeatedChord === stop) {
-      stopRepeatedChord = () => {}
-    }
-    onEnd()
-  }
+  Promise.all(steps.map((midis) => loadMidis(midis, instrument)))
+    .catch((error) => {
+      console.error(error)
+      return [] // onEnd est quand même appelé, pour ne pas bloquer le mode mains libres
+    })
+    .then((stepsBuffers) => {
+      if (stopped) {
+        return
+      }
+      let when = getAudioCtx().currentTime + 0.05
+      for (let i = 0; i < times; i++) {
+        for (const buffers of stepsBuffers) {
+          sources.push(...buffers.map((buffer) => playBuffer(buffer, when)))
+          when += Math.max(0, ...buffers.map((buffer) => buffer.duration))
+        }
+      }
+      endTimer = atAudioTime(when, onEnd)
+    })
 
-  let buffers
-  try {
-    buffers = await loadMidis(notesMidi)
-  } catch (error) {
-    console.error(error)
-    buffers = [] // onEnd est quand même appelé, pour ne pas bloquer le mode mains libres
-  }
-  if (stopped) {
-    return
-  }
-  const duration = Math.max(0, ...buffers.map((buffer) => buffer.duration))
-  const t0 = getAudioCtx().currentTime + 0.05
-  for (let i = 0; i < times; i++) {
-    sources.push(...buffers.map((buffer) => playBuffer(buffer, t0 + i * duration)))
-  }
-  endTimer = atAudioTime(t0 + times * duration, finish)
+  return stopRepeated
 }
 
 // playProgression([[48,55,60,64,67],[53,60,65,69,72]])

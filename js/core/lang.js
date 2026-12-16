@@ -401,9 +401,9 @@ const res = {
     fr: "Lire la question à voix haute (Text-to-Speech)",
     en: "Read the question out loud (Text-to-Speech)"
   },
-  chordQualityRepeats: {
-    fr: "Qualité d'accord à l'oreille : nombre de fois que l'accord est joué (avec Text-to-Speech)",
-    en: "Chord quality by ear: number of times the chord is played (with Text-to-Speech)"
+  handsfreeRepeats: {
+    fr: "Mode mains libres : nombre de répétitions du son (accords et intervalles à l'oreille)",
+    en: "Hands-free mode: number of times the sound is played (chords and intervals by ear)"
   },
   desactiverEncouragements: {
     fr: "Désactiver les messages d'encouragements de développement de l'application",

@@ -46,8 +46,16 @@ function intervalByEar(seededRandom) {
     answerNode.appendChild(p(intervalName))
     answerNode.appendChild(indice2Div)
     answerNode.appendChild(replayButton(() => playNotes(bassIndex, interval)))
-    playNotes(bassIndex, interval)
-    createQuestion({ questionText, answerNode, answerTts: intervalName })
+
+    // Avec TTS : l'intervalle est répété et le minuteur débute après la dernière répétition
+    let playBeforeTimer
+    if (settings.ttsQuestion == "true") {
+      const steps = [[bassIndex], [bassIndex + interval]]
+      playBeforeTimer = (startTimer) => playRepeated(steps, settings.handsfreeRepeats, startTimer, settings.instruments)
+    } else {
+      playNotes(bassIndex, interval)
+    }
+    createQuestion({ questionText, answerNode, answerTts: intervalName, playBeforeTimer })
     return { questionText, key: "NA" }
   }
 

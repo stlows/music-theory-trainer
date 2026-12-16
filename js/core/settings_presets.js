@@ -38,7 +38,7 @@ const settingsPresets = {
     melodyAccidentals: "none", // none, some, lot
     continuousQuestions: "false",
     ttsQuestion: "false",
-    chordQualityRepeats: 1, // nombre de fois que l'accord est joué (chordQualityByEar) en mode TTS
+    handsfreeRepeats: 1, // nombre de fois que le son est joué (chordQualityByEar, intervalByEar) en mode TTS
     desactiverEncouragements: "false"
   },
 }
@@ -78,11 +78,11 @@ settingsPresets.goals = {
     ...goalPresetBase,
     questions: ["intervalByEar", "chordQualityByEar"],
     accords: ["majeur", "mineur", "7", "maj7", "chord_m7", "dim", "aug", "sus4", "sus2"],
-    timerInSeconds: 7,
+    timerInSeconds: 3,
     autoSelectBadAfterTimer: "true",
     continuousQuestions: "true",
     ttsQuestion: "true",
-    chordQualityRepeats: 3,
+    handsfreeRepeats: 3,
     showNotes: "none",
     desactiverEncouragements: "true",
   },

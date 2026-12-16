@@ -7,7 +7,7 @@ function question() {
   }
 
   resetLectureQuestion()
-  stopRepeatedChord()
+  stopRepeated()
   const questionFunc = chooseOne(settings.questions)
 
   let isContinuousType = possibleQuestions.find(x => x.func === questionFunc).continuous
@@ -47,7 +47,7 @@ function stopContinuousQuestions() {
 function clearGame() {
   gameEl.innerHTML = ""
   resetLectureQuestion()
-  stopRepeatedChord()
+  stopRepeated()
 }
 
 function createGuitarQuestion({ questionText = "Test", notes = [], answerText = "", delayedNotes = false, notTimed = false }) {
@@ -98,7 +98,7 @@ function correction() {
   return { correctionWrapper, buttonBad, buttonGood }
 }
 
-// Retourne une fonction qui arrête le minuteur
+// Retourne une fonction qui arrête le minuteur (et le son qui le précède, s'il y en a un)
 function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons, playBeforeTimer) {
 
   let buttonBad
@@ -124,8 +124,9 @@ function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons, 
     }, settings.timerInSeconds * 1000)
   }
 
+  let stopSound = () => {}
   if (playBeforeTimer) {
-    playBeforeTimer(startTimer)
+    stopSound = playBeforeTimer(startTimer)
   } else {
     startTimer()
   }
@@ -133,10 +134,12 @@ function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons, 
   return () => {
     cancelled = true
     clearTimeout(timeoutId)
+    stopSound()
   }
 }
 
-// playBeforeTimer(startTimer) : lance un son et appelle startTimer quand le minuteur peut débuter
+// playBeforeTimer(startTimer) : lance un son, appelle startTimer quand le minuteur peut débuter
+// et retourne une fonction qui arrête le son (appelée si on répond avant la fin)
 function createQuestion({ questionText, answerText, extraInfos, answerNode, light, autoAnswer, notTimed = false, forceCorrectionButtons = false, questionTts, answerTts, playBeforeTimer }) {
   const questionWrapper = div("question")
   if (light) {
