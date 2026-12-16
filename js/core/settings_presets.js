@@ -38,6 +38,7 @@ const settingsPresets = {
     melodyAccidentals: "none", // none, some, lot
     continuousQuestions: "false",
     ttsQuestion: "false",
+    chordQualityRepeats: 1, // nombre de fois que l'accord est joué (chordQualityByEar) en mode TTS
     desactiverEncouragements: "false"
   },
 }
@@ -81,6 +82,7 @@ settingsPresets.goals = {
     autoSelectBadAfterTimer: "true",
     continuousQuestions: "true",
     ttsQuestion: "true",
+    chordQualityRepeats: 3,
     showNotes: "none",
     desactiverEncouragements: "true",
   },

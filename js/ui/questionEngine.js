@@ -7,6 +7,7 @@ function question() {
   }
 
   resetLectureQuestion()
+  stopRepeatedChord()
   const questionFunc = chooseOne(settings.questions)
 
   let isContinuousType = possibleQuestions.find(x => x.func === questionFunc).continuous
@@ -46,6 +47,7 @@ function stopContinuousQuestions() {
 function clearGame() {
   gameEl.innerHTML = ""
   resetLectureQuestion()
+  stopRepeatedChord()
 }
 
 function createGuitarQuestion({ questionText = "Test", notes = [], answerText = "", delayedNotes = false, notTimed = false }) {
@@ -56,15 +58,15 @@ function createGuitarQuestion({ questionText = "Test", notes = [], answerText = 
   const guitar = createGuitar({ notes: delayedNotes ? [] : notes, fretCount: FRET_COUNT })
   questionWrapper.appendChild(guitar)
 
-  let timeoutId
+  let stopTimer = () => {}
   if (!notTimed) {
-    timeoutId = addCorrectionAndTimer(questionWrapper, questionWrapper)
+    stopTimer = addCorrectionAndTimer(questionWrapper, questionWrapper)
   }
 
   questionWrapper.addEventListener("click", () => {
     if (!questionWrapper.classList.contains("answered")) {
       questionWrapper.classList.add("answered")
-      clearInterval(timeoutId)
+      stopTimer()
       question.innerText = questionText + " " + answerText
       if (delayedNotes) {
         addNotesToGuitar(guitar, notes)
@@ -96,7 +98,8 @@ function correction() {
   return { correctionWrapper, buttonBad, buttonGood }
 }
 
-function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons) {
+// Retourne une fonction qui arrête le minuteur
+function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons, playBeforeTimer) {
 
   let buttonBad
   if (settings.afficherCorrection == "true" || forceCorrectionButtons) {
@@ -105,20 +108,36 @@ function addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons) 
     questionWrapper.appendChild(correctionElements.correctionWrapper)
   }
 
-  if (settings.timerInSeconds > 0) {
+  let timeoutId
+  let cancelled = false
+  const startTimer = () => {
+    if (cancelled || !(settings.timerInSeconds > 0)) {
+      return
+    }
     questionWrapper.classList.add("timed")
     questionWrapper.style.setProperty("--question-timer", settings.timerInSeconds + "s")
-    const timeoutId = setTimeout(() => {
+    timeoutId = setTimeout(() => {
       answer.click()
       if (settings.afficherCorrection == "true" && settings.autoSelectBadAfterTimer === "true") {
         buttonBad.click()
       }
     }, settings.timerInSeconds * 1000)
-    return timeoutId
+  }
+
+  if (playBeforeTimer) {
+    playBeforeTimer(startTimer)
+  } else {
+    startTimer()
+  }
+
+  return () => {
+    cancelled = true
+    clearTimeout(timeoutId)
   }
 }
 
-function createQuestion({ questionText, answerText, extraInfos, answerNode, light, autoAnswer, notTimed = false, forceCorrectionButtons = false, questionTts, answerTts }) {
+// playBeforeTimer(startTimer) : lance un son et appelle startTimer quand le minuteur peut débuter
+function createQuestion({ questionText, answerText, extraInfos, answerNode, light, autoAnswer, notTimed = false, forceCorrectionButtons = false, questionTts, answerTts, playBeforeTimer }) {
   const questionWrapper = div("question")
   if (light) {
     questionWrapper.classList.add("light")
@@ -141,9 +160,9 @@ function createQuestion({ questionText, answerText, extraInfos, answerNode, ligh
     speak(questionTts)
   }
 
-  let timeoutId = 0
+  let stopTimer = () => {}
   if (!notTimed) {
-    timeoutId = addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons)
+    stopTimer = addCorrectionAndTimer(questionWrapper, answer, forceCorrectionButtons, playBeforeTimer)
   }
 
   answer.addEventListener("click", (a) => {
@@ -155,7 +174,7 @@ function createQuestion({ questionText, answerText, extraInfos, answerNode, ligh
         a.target.innerText = answerText
       }
       questionWrapper.classList.add("answered")
-      clearInterval(timeoutId)
+      stopTimer()
       if (answerTts && settings.ttsQuestion == "true") {
         speak(answerTts, checkContinuousQuestion)
       } else {

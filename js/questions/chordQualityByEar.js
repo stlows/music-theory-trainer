@@ -3,7 +3,21 @@ function chordQualityByEar(seededRandom) {
 
   const startMidi = startMidiForKey(key)
   let midis = accord.type.notes.map((x) => intervalToMidi[x] + startMidi)
-  playChord(midis)
+
+  // Mains libres (TTS) : l'accord est répété et le minuteur débute après la dernière répétition
+  let stopPlayback = () => {}
+  let playBeforeTimer
+  if (settings.ttsQuestion == "true") {
+    playBeforeTimer = (startTimer) => {
+      playRepeatedChord(midis, settings.chordQualityRepeats, () => {
+        stopPlayback = () => {}
+        startTimer()
+      })
+      stopPlayback = stopRepeatedChord
+    }
+  } else {
+    playChord(midis)
+  }
 
   let questionText = t("qualityOfThisChord")
   let answerText = t(accord.type.name) + " (" + key + ")"
@@ -11,7 +25,10 @@ function chordQualityByEar(seededRandom) {
     questionText,
     answerText,
     answerTts: noteToSpeech(key) + " " + t(accord.type.tts),
+    playBeforeTimer,
   })
+  // Répondre avant la fin coupe les répétitions restantes
+  questionWrapper.querySelector(".answer").addEventListener("click", () => stopPlayback())
 
   const replay = replayButton(() => playChord(midis), "mt")
   replay.classList.add("mr")
