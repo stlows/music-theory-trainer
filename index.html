@@ -38,220 +38,232 @@
       </div>
 
       <div id="settingsBody">
-      <details data-section="presets">
-        <summary data-t="presets"></summary>
-        <div>
-          <h5 data-t="presetsByGoal"></h5>
-          <ul class="goalPresets">
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.earHandsfree)" data-t="presetEarHandsfree"></a>
-              <span class="caption" data-t="presetEarHandsfreeDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.earNoPiano)" data-t="presetEarNoPiano"></a>
-              <span class="caption" data-t="presetEarNoPianoDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.earWithPiano)" data-t="presetEarWithPiano"></a>
-              <span class="caption" data-t="presetEarWithPianoDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.pianoFluency)" data-t="presetPianoFluency"></a>
-              <span class="caption" data-t="presetPianoFluencyDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.pianoScales)" data-t="presetPianoScales"></a>
-              <span class="caption" data-t="presetPianoScalesDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.theory)" data-t="presetTheory"></a>
-              <span class="caption" data-t="presetTheoryDescription"></span></li>
-            <li><a href="#" onclick="presetSetting(settingsPresets.goals.theoryHandsfree)" data-t="presetTheoryHandsfree"></a>
-              <span class="caption" data-t="presetTheoryHandsfreeDescription"></span></li>
-          </ul>
+        <details data-section="presets">
+          <summary data-t="presets"></summary>
+          <div>
+            <h5 data-t="presetsByGoal"></h5>
+            <ul class="goalPresets">
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.earHandsfree)"
+                  data-t="presetEarHandsfree"></a>
+                <span class="caption" data-t="presetEarHandsfreeDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.earNoPiano)" data-t="presetEarNoPiano"></a>
+                <span class="caption" data-t="presetEarNoPianoDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.earWithPiano)"
+                  data-t="presetEarWithPiano"></a>
+                <span class="caption" data-t="presetEarWithPianoDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.pianoFluency)"
+                  data-t="presetPianoFluency"></a>
+                <span class="caption" data-t="presetPianoFluencyDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.pianoScales)" data-t="presetPianoScales"></a>
+                <span class="caption" data-t="presetPianoScalesDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.theory)" data-t="presetTheory"></a>
+                <span class="caption" data-t="presetTheoryDescription"></span>
+              </li>
+              <li><a href="#" onclick="presetSetting(settingsPresets.goals.theoryHandsfree)"
+                  data-t="presetTheoryHandsfree"></a>
+                <span class="caption" data-t="presetTheoryHandsfreeDescription"></span>
+              </li>
+            </ul>
 
-          <hr class="mt">
-          <h5 data-t="user"></h5>
-          <ul style="list-style-type: none;" id="savedSettingsContainer"></ul>
-          <hr class="mt">
+            <hr class="mt">
+            <h5 data-t="user"></h5>
+            <ul style="list-style-type: none;" id="savedSettingsContainer"></ul>
+            <hr class="mt">
 
-          <div class="mt">
-            <a href="#" class="mt" onclick="saveCurrentSettings()"><span data-t="saveCurrentSettings"></span></a>
+            <div class="mt">
+              <a href="#" class="mt" onclick="saveCurrentSettings()"><span data-t="saveCurrentSettings"></span></a>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <div class="mb" data-section="questions">
-        <h4><span data-t="questionsAsked"></span>:</h4>
-        <div style="text-align: right">
-          <a class="select" href="#" onclick="selectAllSetting(event, 'questions')" data-t="selectAll"></a> |
-          <a class="select" href="#" onclick="unselectAllSetting(event, 'questions')" data-t="unselectAll"></a>
+        <div class="mb" data-section="questions">
+          <h4><span data-t="questionsAsked"></span>:</h4>
+          <div style="text-align: right">
+            <a class="select" href="#" onclick="selectAllSetting(event, 'questions')" data-t="selectAll"></a> |
+            <a class="select" href="#" onclick="unselectAllSetting(event, 'questions')" data-t="unselectAll"></a>
+          </div>
+          <div class="settingBtns fullWidth" id="questionsSettings"></div>
         </div>
-        <div class="settingBtns fullWidth" id="questionsSettings"></div>
-      </div>
-      <div class="mb" data-section="content">
-        <h4><span data-t="chordsAsked"></span>:</h4>
-        <div style="text-align: right">
-          <a href="#" onclick="selectAllSetting(event, 'accords')" data-t="selectAll"></a> |
-          <a href="#" onclick="unselectAllSetting(event, 'accords')" data-t="unselectAll"></a>
+        <div class="mb" data-section="content">
+          <h4><span data-t="chordsAsked"></span>:</h4>
+          <div style="text-align: right">
+            <a href="#" onclick="selectAllSetting(event, 'accords')" data-t="selectAll"></a> |
+            <a href="#" onclick="unselectAllSetting(event, 'accords')" data-t="unselectAll"></a>
+          </div>
+          <div class="settingBtns" id="accordsSettings"></div>
         </div>
-        <div class="settingBtns" id="accordsSettings"></div>
-      </div>
-      <div class="mb" data-section="content">
-        <h4><span data-t="scalesAsked"></span>:</h4>
-        <div style="text-align: right">
-          <a href="#" onclick="selectAllSetting(event, 'gammes')" data-t="selectAll"></a> |
-          <a href="#" onclick="unselectAllSetting(event, 'gammes')" data-t="unselectAll"></a>
+        <div class="mb" data-section="content">
+          <h4><span data-t="rootsAsked"></span>:</h4>
+          <div style="text-align: right">
+            <a href="#" onclick="selectAllSetting(event, 'roots')" data-t="selectAll"></a> |
+            <a href="#" onclick="selectEnharmonic(event)" data-t="selectAllEnharmonicKeys"></a> |
+            <a href="#" onclick="unselectAllSetting(event, 'roots')" data-t="unselectAll"></a>
+          </div>
+          <div class="settingBtns" id="rootsSettings"></div>
+          <p class="mb-small" style="font-style: italic"><span data-t="rootsExplanation"></span></p>
         </div>
-        <div class="settingBtns" id="gammesSettings"></div>
-      </div>
-      <div class="mb" data-section="content">
-        <h4><span data-t="rootsAsked"></span>:</h4>
-        <div style="text-align: right">
-          <a href="#" onclick="selectAllSetting(event, 'roots')" data-t="selectAll"></a> |
-          <a href="#" onclick="selectEnharmonic(event)" data-t="selectAllEnharmonicKeys"></a> |
-          <a href="#" onclick="unselectAllSetting(event, 'roots')" data-t="unselectAll"></a>
+        <div class="mb" data-section="content">
+          <h4><span data-t="scalesAsked"></span>:</h4>
+          <div style="text-align: right">
+            <a href="#" onclick="selectAllSetting(event, 'gammes')" data-t="selectAll"></a> |
+            <a href="#" onclick="unselectAllSetting(event, 'gammes')" data-t="unselectAll"></a>
+          </div>
+          <div class="settingBtns" id="gammesSettings"></div>
         </div>
-        <div class="settingBtns" id="rootsSettings"></div>
-        <p class="mb-small" style="font-style: italic"><span data-t="rootsExplanation"></span></p>
-      </div>
-      <!-- <div class="mb">
+
+        <!-- <div class="mb">
         <h4><span data-t="notation"></span>:</h4>
         <div class="settingBtns" id="notation"></div>
       </div> -->
 
-      <div class="mb" data-section="display">
-        <h4><span data-t="showNotes"></span>:</h4>
-        <div class="settingBtns" id="showNotes"></div>
-      </div>
-
-      <div class="mb" data-section="display">
-        <h4><span data-t="audioLatency"></span>:</h4>
-        <div class="settingBtns" id="audioLatency"></div>
-        <p class="mb-small" style="font-style: italic"><span data-t="audioLatencyExplanation"></span></p>
-      </div>
-
-
-      <div class="mb" data-section="display">
-        <h4><span data-t="continuousQuestions"></span>:</h4>
-        <div class="settingBtns" id="continuousQuestions"></div>
-      </div>
-      <div class="mb" data-section="display">
-        <h4><span data-t="ttsQuestion"></span>:</h4>
-        <div class="settingBtns" id="ttsQuestion"></div>
-      </div>
-
-      <div class="mb" data-section="display">
-        <h4><span data-t="afficherCorrection"></span>:</h4>
-        <div class="settingBtns" id="afficherCorrection"></div>
-      </div>
-
-      <div class="mb" data-section="content">
-        <h4><span data-t="maximalFret"></span>:</h4>
-        <div class="settingBtns" id="frets"></div>
-      </div>
-
-      <details data-section="timer">
-        <summary data-t="timedQuestionCategory"></summary>
-        <div class="mb">
-          <h4><span>Timer</span>:</h4>
-          <div class="settingBtns" id="timers"></div>
+        <div class="mb" data-section="display">
+          <h4><span data-t="showNotes"></span>:</h4>
+          <div class="settingBtns" id="showNotes"></div>
         </div>
-        <div class="mb">
-          <h4><span data-t="autoBad"></span>:</h4>
-          <div class="settingBtns" id="autoBad"></div>
+
+        <div class="mb" data-section="display">
+          <h4><span data-t="audioLatency"></span>:</h4>
+          <div class="settingBtns" id="audioLatency"></div>
+          <p class="mb-small" style="font-style: italic"><span data-t="audioLatencyExplanation"></span></p>
         </div>
-      </details>
-      <details data-section="reading">
-        <summary data-t="readingQuestionsCategory"></summary>
-        <div class="mb">
-          <h4><span data-t="continuousReading"></span>:</h4>
-          <div class="settingBtns" id="continuousReading"></div>
+
+
+        <div class="mb" data-section="display">
+          <h4><span data-t="continuousQuestions"></span>:</h4>
+          <div class="settingBtns" id="continuousQuestions"></div>
         </div>
-        <div class="mb">
-          <h4><span data-t="octavesDifficulty"></span>:</h4>
-          <div class="settingBtns" id="octavesDifficulty"></div>
-          <ul style="margin-left: 1em; font-style: italic; list-style-type: none">
-            <li><span data-t="easy"></span>: <span data-t="octavesDifficultyDescriptionEasy"></span></li>
-            <li><span data-t="medium"></span>: <span data-t="octavesDifficultyDescriptionMedium"></span></li>
-            <li><span data-t="hard"></span>: <span data-t="octavesDifficultyDescriptionHard"></span></li>
-          </ul>
+        <div class="mb" data-section="display">
+          <h4><span data-t="ttsQuestion"></span>:</h4>
+          <div class="settingBtns" id="ttsQuestion"></div>
         </div>
-        <div class="mb">
-          <h4><span data-t="clefs"></span>:</h4>
-          <div class="settingBtns" id="clefs"></div>
+
+        <div class="mb" data-section="display">
+          <h4><span data-t="afficherCorrection"></span>:</h4>
+          <div class="settingBtns" id="afficherCorrection"></div>
         </div>
-        <!-- <div class="mb">
+
+        <div class="mb" data-section="content">
+          <h4><span data-t="maximalFret"></span>:</h4>
+          <div class="settingBtns" id="frets"></div>
+        </div>
+
+        <details data-section="timer">
+          <summary data-t="timedQuestionCategory"></summary>
+          <div class="mb">
+            <h4><span>Timer</span>:</h4>
+            <div class="settingBtns" id="timers"></div>
+          </div>
+          <div class="mb">
+            <h4><span data-t="autoBad"></span>:</h4>
+            <div class="settingBtns" id="autoBad"></div>
+          </div>
+        </details>
+        <details data-section="reading">
+          <summary data-t="readingQuestionsCategory"></summary>
+          <div class="mb">
+            <h4><span data-t="continuousReading"></span>:</h4>
+            <div class="settingBtns" id="continuousReading"></div>
+          </div>
+          <div class="mb">
+            <h4><span data-t="octavesDifficulty"></span>:</h4>
+            <div class="settingBtns" id="octavesDifficulty"></div>
+            <ul style="margin-left: 1em; font-style: italic; list-style-type: none">
+              <li><span data-t="easy"></span>: <span data-t="octavesDifficultyDescriptionEasy"></span></li>
+              <li><span data-t="medium"></span>: <span data-t="octavesDifficultyDescriptionMedium"></span></li>
+              <li><span data-t="hard"></span>: <span data-t="octavesDifficultyDescriptionHard"></span></li>
+            </ul>
+          </div>
+          <div class="mb">
+            <h4><span data-t="clefs"></span>:</h4>
+            <div class="settingBtns" id="clefs"></div>
+          </div>
+          <!-- <div class="mb">
           <h4><span data-t="timeSignatures"></span>:</h4>
           <div class="settingBtns" id="timeSignatures"></div>
         </div> -->
-      </details>
-      <details data-section="melody">
-        <summary data-t="melodyTrainingCategory"></summary>
-        <div class="mb">
-          <h4><span data-t="instrument"></span>:</h4>
-          <div class="settingBtns" id="instruments"></div>
-        </div>
-        <div class="mb">
-          <h4><span data-t="melodyMaxGapInDegrees"></span>:</h4>
-          <div class="settingBtns" id="melodyMaxGapInDegrees"></div>
-        </div>
-
-        <div class="mb">
-          <h4><span data-t="melodyDegreeLimitHigh"></span>:</h4>
-          <div class="settingBtns" id="melodyDegreeLimitHigh"></div>
-        </div>
-
-        <div class="mb">
-          <h4><span data-t="melodyDegreeLimitLow"></span>:</h4>
-          <div class="settingBtns" id="melodyDegreeLimitLow"></div>
-        </div>
-
-        <div class="mb">
-          <h4><span data-t="melodyAccidentals"></span>:</h4>
-          <div class="settingBtns" id="melodyAccidentals"></div>
-        </div>
-      </details>
-      <details data-section="progressionByEar">
-        <summary data-t="progressionByEarCategory"></summary>
-        <div class="mb">
-          <h4><span data-t="progressionByEarChords"></span>:</h4>
-          <div style="text-align: right">
-            <a href="#" onclick="selectAllSetting(event, 'progressionByEarChords')" data-t="selectAll"></a> |
-            <a href="#" onclick="unselectAllSetting(event, 'progressionByEarChords')" data-t="unselectAll"></a>
+        </details>
+        <details data-section="melody">
+          <summary data-t="melodyTrainingCategory"></summary>
+          <div class="mb">
+            <h4><span data-t="instrument"></span>:</h4>
+            <div class="settingBtns" id="instruments"></div>
           </div>
-          <div class="settingBtns" id="progressionByEarChords"></div>
-        </div>
-      </details>
-      <details data-section="rythm">
-        <summary data-t="rythmCategory"></summary>
-        <div class="mb">
-          <h4><span>Tempo</span>:</h4>
-          <div class="settingBtns" id="tempo"></div>
-        </div>
-        <div class="mb">
-          <h4><span data-t="repetition"></span>:</h4>
-          <div class="settingBtns" id="repeats"></div>
-        </div>
-
-        <div class="mb">
-          <h4><span data-t="chordProgression"></span>:</h4>
-          <div class="settingBtns" id="progressionChords"></div>
-        </div>
-      </details>
-
-      <details data-section="pianoRythm">
-        <summary data-t="pianoRythmCategory"></summary>
-        <div class="mb">
-          <h4><span data-t="possibleBeat"></span>:</h4>
-          <div style="text-align: right">
-            <a href="#" onclick="selectAllSetting(event, 'pianoRythm')" data-t="selectAll"></a> |
-            <a href="#" onclick="unselectAllSetting(event, 'pianoRythm')" data-t="unselectAll"></a>
+          <div class="mb">
+            <h4><span data-t="melodyMaxGapInDegrees"></span>:</h4>
+            <div class="settingBtns" id="melodyMaxGapInDegrees"></div>
           </div>
-          <div class="settingBtns" id="pianoRythm"></div>
-        </div>
-      </details>
 
-      <details data-section="practiceTimers">
-        <summary data-t="practiceTimerCategory"></summary>
-        <div class="mb">
-          <div id="practiceTimers"></div>
-        </div>
-      </details>
+          <div class="mb">
+            <h4><span data-t="melodyDegreeLimitHigh"></span>:</h4>
+            <div class="settingBtns" id="melodyDegreeLimitHigh"></div>
+          </div>
 
-      <div class="mb" data-section="display">
-        <h4><span data-t="desactiverEncouragements"></span>:</h4>
-        <div class="settingBtns" id="desactiverEncouragements"></div>
-      </div>
+          <div class="mb">
+            <h4><span data-t="melodyDegreeLimitLow"></span>:</h4>
+            <div class="settingBtns" id="melodyDegreeLimitLow"></div>
+          </div>
+
+          <div class="mb">
+            <h4><span data-t="melodyAccidentals"></span>:</h4>
+            <div class="settingBtns" id="melodyAccidentals"></div>
+          </div>
+        </details>
+        <details data-section="progressionByEar">
+          <summary data-t="progressionByEarCategory"></summary>
+          <div class="mb">
+            <h4><span data-t="progressionByEarChords"></span>:</h4>
+            <div style="text-align: right">
+              <a href="#" onclick="selectAllSetting(event, 'progressionByEarChords')" data-t="selectAll"></a> |
+              <a href="#" onclick="unselectAllSetting(event, 'progressionByEarChords')" data-t="unselectAll"></a>
+            </div>
+            <div class="settingBtns" id="progressionByEarChords"></div>
+          </div>
+        </details>
+        <details data-section="rythm">
+          <summary data-t="rythmCategory"></summary>
+          <div class="mb">
+            <h4><span>Tempo</span>:</h4>
+            <div class="settingBtns" id="tempo"></div>
+          </div>
+          <div class="mb">
+            <h4><span data-t="repetition"></span>:</h4>
+            <div class="settingBtns" id="repeats"></div>
+          </div>
+
+          <div class="mb">
+            <h4><span data-t="chordProgression"></span>:</h4>
+            <div class="settingBtns" id="progressionChords"></div>
+          </div>
+        </details>
+
+        <details data-section="pianoRythm">
+          <summary data-t="pianoRythmCategory"></summary>
+          <div class="mb">
+            <h4><span data-t="possibleBeat"></span>:</h4>
+            <div style="text-align: right">
+              <a href="#" onclick="selectAllSetting(event, 'pianoRythm')" data-t="selectAll"></a> |
+              <a href="#" onclick="unselectAllSetting(event, 'pianoRythm')" data-t="unselectAll"></a>
+            </div>
+            <div class="settingBtns" id="pianoRythm"></div>
+          </div>
+        </details>
+
+        <details data-section="practiceTimers">
+          <summary data-t="practiceTimerCategory"></summary>
+          <div class="mb">
+            <div id="practiceTimers"></div>
+          </div>
+        </details>
+
+        <div class="mb" data-section="display">
+          <h4><span data-t="desactiverEncouragements"></span>:</h4>
+          <div class="settingBtns" id="desactiverEncouragements"></div>
+        </div>
 
       </div>
 
