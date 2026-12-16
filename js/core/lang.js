@@ -401,9 +401,10 @@ const res = {
     fr: "Lire la question à voix haute (Text-to-Speech)",
     en: "Read the question out loud (Text-to-Speech)"
   },
+  selectDiatonicChords: { fr: "Diatoniques", en: "Diatonic" },
   handsfreeRepeats: {
-    fr: "Mode mains libres : nombre de répétitions du son (accords et intervalles à l'oreille)",
-    en: "Hands-free mode: number of times the sound is played (chords and intervals by ear)"
+    fr: "Mode mains libres : nombre de répétitions du son (accords, intervalles et progressions à l'oreille)",
+    en: "Hands-free mode: number of times the sound is played (chords, intervals and progressions by ear)"
   },
   desactiverEncouragements: {
     fr: "Désactiver les messages d'encouragements de développement de l'application",

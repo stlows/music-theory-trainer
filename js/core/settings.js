@@ -134,6 +134,16 @@ function selectEnharmonic(event) {
   }
 }
 
+function selectDiatonicChords(event) {
+  event.preventDefault()
+  const buttons = Array.from(document.querySelectorAll(".settingBtn.progressionByEarChords"))
+  const toToggle = (diatonic) =>
+    buttons.filter((b) => romanChords[b.dataset.value].diatonic === diatonic && b.classList.contains("active") !== diatonic)
+  // On ajoute avant de retirer, pour que la sélection ne soit jamais vide
+  toToggle(true).forEach((b) => b.click())
+  toToggle(false).forEach((b) => b.click())
+}
+
 function unselectAllSetting(event, settingKey) {
   event.preventDefault()
   clickOnElements(`.settingBtn.${settingKey}.active`)

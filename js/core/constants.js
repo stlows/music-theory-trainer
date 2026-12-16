@@ -14,7 +14,7 @@ const possibleQuestions = [
   { func: "strummingQuestion", t: "strummingQuestion" },
   { func: "intervalByEar", t: "intervalByEar", continuous: true },
   { func: "melodyByEar", t: "melodyByEar" },
-  { func: "progressionByEar", t: "progressionByEar" },
+  { func: "progressionByEar", t: "progressionByEar", continuous: true },
   { func: "chordQualityByEar", t: "chordQualityByEar", continuous: true },
   { func: "chordSimilarities", t: "chordSimilarities", continuous: true },
   { func: "pratiquezLecturePiano", t: "pratiquezLecturePiano" },

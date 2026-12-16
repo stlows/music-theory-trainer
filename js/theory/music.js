@@ -750,11 +750,15 @@ const romanChords = {
   "IV": { interval: "P4", suffix: "", diatonic: true, voicings: [[-3, 0, 5], [0, 5, 9]] }, // F-A-C
   "V": { interval: "P5", suffix: "", diatonic: true, voicings: [[-5, -1, 2], [-1, 2, 7]] }, // G-B-D
   "vi": { interval: "M6", suffix: "m", diatonic: true, voicings: [[-3, 0, 4], [0, 4, 9]] }, // A-C-E
-  "vii°": { interval: "M7", suffix: "dim", diatonic: true, voicings: [[-1, 2, 5], [2, 5, 11]] }, // B-D-F
+  "vii°": { interval: "M7", suffix: "dim", diatonic: false, voicings: [[-1, 2, 5], [2, 5, 11]] }, // B-D-F
   "II": { interval: "M2", suffix: "", diatonic: false, voicings: [[-3, 2, 6], [2, 6, 9]] }, // D-F♯-A
   "III": { interval: "M3", suffix: "", diatonic: false, voicings: [[-4, -1, 4], [-1, 4, 8]] }, // E-G♯-B
   "♭VII": { interval: "m7", suffix: "", diatonic: false, voicings: [[-2, 2, 5], [2, 5, 10]] }, // B♭-D-F
   "V7": { interval: "P5", suffix: "7", diatonic: false, voicings: [[-1, 2, 5, 7], [-5, -1, 2, 5]] }, // G-B-D-F
+  "iv": { interval: "P4", suffix: "m", diatonic: false, voicings: [[-4, 0, 5], [0, 5, 8]] }, // F-A♭-C
+  "v": { interval: "P5", suffix: "m", diatonic: false, voicings: [[-5, -2, 2], [-2, 2, 7]] }, // G-B♭-D
+  "VI": { interval: "M6", suffix: "", diatonic: false, voicings: [[-3, 1, 4], [1, 4, 9]] }, // A-C♯-E
+  "VII": { interval: "M7", suffix: "", diatonic: false, voicings: [[-1, 3, 6], [3, 6, 11]] }, // B-D♯-F♯
 }
 
 // Nom de l'accord d'un chiffre romain dans une clé, ex. ("G", "♭VII") -> "F"

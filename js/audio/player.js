@@ -75,18 +75,24 @@ function playRepeated(steps, times, onEnd, instrument = "piano") {
 // playProgression([[48,55,60,64,67],[53,60,65,69,72]])
 // Un accord par mesure de 4 temps, planifiés d'avance sur l'horloge audio.
 // onChord(i, barSec) est appelé au début de chaque accord, onEnd à la fin.
+// Si une autre lecture prend la place (bouton rejouer), onEnd attend la fin de celle-ci ;
+// après stopProgression, il n'est pas appelé.
 let progressionSources = []
 let progressionTimers = []
 let progressionRun = 0
+let progressionOnEnds = []
 async function playProgression(progression, bpm = 60, { onChord, onEnd } = {}) {
   const run = ++progressionRun
-  stopSources(progressionSources)
-  progressionSources = []
-  progressionTimers.forEach(clearTimeout)
-  progressionTimers = []
+  cancelProgressionSounds()
+  if (onEnd) {
+    progressionOnEnds.push(onEnd)
+  }
 
   const barSec = (60 / bpm) * 4
-  const chordsBuffers = await Promise.all(progression.map((chord) => loadMidis(chord)))
+  const chordsBuffers = await Promise.all(progression.map((chord) => loadMidis(chord))).catch((error) => {
+    console.error(error)
+    return [] // onEnd est quand même appelé, pour ne pas bloquer le mode mains libres
+  })
   if (run !== progressionRun) {
     return // une autre lecture a été lancée pendant le décodage
   }
@@ -100,10 +106,26 @@ async function playProgression(progression, bpm = 60, { onChord, onEnd } = {}) {
       progressionTimers.push(atAudioTime(t0 + i * barSec, () => onChord(i, barSec)))
     }
   })
-  if (onEnd) {
-    progressionTimers.push(atAudioTime(t0 + progression.length * barSec, onEnd))
+  const end = t0 + chordsBuffers.length * barSec
+  progressionTimers.push(atAudioTime(end, () => progressionOnEnds.splice(0).forEach((fn) => fn())))
+  await waitUntil(end)
+}
+
+function cancelProgressionSounds() {
+  stopSources(progressionSources)
+  progressionSources = []
+  progressionTimers.forEach(clearTimeout)
+  progressionTimers = []
+}
+
+// Arrête la progression en cours ; avec `run`, seulement si c'est encore cette lecture qui joue
+function stopProgression(run = progressionRun) {
+  if (run !== progressionRun) {
+    return
   }
-  await waitUntil(t0 + progression.length * barSec)
+  progressionRun++
+  progressionOnEnds = []
+  cancelProgressionSounds()
 }
 
 // Mélodie note par note ; chaque note dure beat * tempo, avec un fondu à la fin.

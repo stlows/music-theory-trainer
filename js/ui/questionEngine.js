@@ -8,6 +8,7 @@ function question() {
 
   resetLectureQuestion()
   stopRepeated()
+  stopProgression()
   const questionFunc = chooseOne(settings.questions)
 
   let isContinuousType = possibleQuestions.find(x => x.func === questionFunc).continuous
@@ -48,6 +49,7 @@ function clearGame() {
   gameEl.innerHTML = ""
   resetLectureQuestion()
   stopRepeated()
+  stopProgression()
 }
 
 function createGuitarQuestion({ questionText = "Test", notes = [], answerText = "", delayedNotes = false, notTimed = false }) {

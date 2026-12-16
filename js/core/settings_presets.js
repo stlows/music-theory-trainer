@@ -38,7 +38,7 @@ const settingsPresets = {
     melodyAccidentals: "none", // none, some, lot
     continuousQuestions: "false",
     ttsQuestion: "false",
-    handsfreeRepeats: 1, // nombre de fois que le son est joué (chordQualityByEar, intervalByEar) en mode TTS
+    handsfreeRepeats: 1, // nombre de fois que le son est joué (chordQualityByEar, intervalByEar, progressionByEar) en mode TTS
     desactiverEncouragements: "false"
   },
 }
@@ -76,7 +76,7 @@ settingsPresets.goals = {
   // Sans écran : la question et la réponse sont lues à voix haute et s'enchaînent
   earHandsfree: {
     ...goalPresetBase,
-    questions: ["intervalByEar", "chordQualityByEar"],
+    questions: ["intervalByEar", "chordQualityByEar", "progressionByEar"],
     accords: ["majeur", "mineur", "7", "maj7", "chord_m7", "dim", "aug", "sus4", "sus2"],
     timerInSeconds: 3,
     autoSelectBadAfterTimer: "true",

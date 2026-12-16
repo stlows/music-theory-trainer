@@ -21,17 +21,24 @@ function progressionByEar(seededRandom) {
   let chordBoxes = []
 
   // Barre sous l'accord en cours, qui se remplit pendant sa durée
-  function playWithIndicator() {
-    playProgression(chordMidis, chordProgressionTempo, {
+  const clearIndicator = () => chordBoxes.forEach((box) => box.classList.remove("playing"))
+  let currentRun
+  function playWithIndicator(times = 1, onEnd = () => {}) {
+    const repeated = Array(times).fill(chordMidis).flat()
+    playProgression(repeated, chordProgressionTempo, {
       onChord: (i, barSec) => {
-        chordBoxes.forEach((box) => box.classList.remove("playing"))
-        const box = chordBoxes[i]
+        clearIndicator()
+        const box = chordBoxes[i % chords.length]
         box.style.setProperty("--chord-duration", barSec + "s")
         void box.offsetWidth // reflow pour relancer l'animation
         box.classList.add("playing")
       },
-      onEnd: () => chordBoxes.forEach((box) => box.classList.remove("playing")),
+      onEnd: () => {
+        clearIndicator()
+        onEnd()
+      },
     })
+    currentRun = progressionRun
   }
 
   for (let i = 0; i < chords.length; i++) {
@@ -48,10 +55,33 @@ function progressionByEar(seededRandom) {
   }
   answerNode.appendChild(chordBoxesWrapper)
 
-  answerNode.appendChild(replayButton(playWithIndicator))
-  playWithIndicator()
+  answerNode.appendChild(replayButton(() => playWithIndicator()))
 
   let questionText = t("whatIsThisProgression")(key)
+
+  // Mode continu (hands-free) : la progression est jouée (répétée avec TTS), puis le minuteur
+  // débute ; à la fin, les accords sont dévoilés et lus à voix haute.
+  const continuousMode = settings.continuousQuestions == "true" && settings.timerInSeconds > 0
+  if (continuousMode) {
+    const times = settings.ttsQuestion == "true" ? settings.handsfreeRepeats : 1
+    const questionWrapper = createQuestion({
+      questionText,
+      answerText: chords.join(" - "),
+      answerTts: progressionToSpeech(chords),
+      playBeforeTimer: (startTimer) => {
+        playWithIndicator(times, startTimer)
+        return () => {
+          stopProgression(currentRun)
+          clearIndicator()
+        }
+      },
+    })
+    questionWrapper.querySelector(".answer").addEventListener("click", () => chordBoxes.forEach((box) => box.click()))
+    questionWrapper.appendChild(answerNode)
+    return { questionText, key }
+  }
+
+  playWithIndicator()
   createQuestion({
     questionText,
     answerNode: answerNode,
